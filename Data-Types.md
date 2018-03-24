@@ -32,3 +32,6 @@ Items that can be requested in regards to the patient.
 - goals
 - health_concerns
 - assessment_and_plan
+- care_team
+- medical_equipment
+- patient_name
