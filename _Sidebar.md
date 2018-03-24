@@ -1,0 +1,8 @@
+- [Getting Started](Getting-Started)
+- [Authorization Token](Authorization-Token)
+- [General](General)
+  - [Data Types](Data-Types)
+  - [Helpful Resources](Helpful-Resources)
+- [API](API)
+  - [Patient Token](Patient-Token)
+  - [Patient Data](Patient-Data)
