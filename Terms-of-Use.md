@@ -7,7 +7,7 @@ Medaxion, Inc. (“_Medaxion_”) maintains, operates and/or hosts the Medaxion 
 
 The Open API is offered and available only to a healthcare information system developer who will use the Open API and the Patient Data for purposes specifically contemplated by MU (“_Developer_”). Developer must read these Terms of Use carefully before initiating use the Open API. By registering to access or use the Open API as a Developer, and by clicking to accept or agree to these Terms of Use when this option is made available, Developer accepts and agrees to be bound by and abide by these Terms of Use. If a Developer does not accept and agree to these Terms of Use, said Developer must not access or use the Open API. By accessing and using the Open API, Developer represents and warrants that Developer meets all of the foregoing eligibility requirements. If Developer does not meet these eligibility requirements, Developer must not access or use the Open API. 
 
-**Changes to the Terms of Use. **
+**Changes to the Terms of Use.**
 
 Medaxion may revise and update these Terms of Use from time-to-time in our sole discretion. Changes are effective immediately when posted. Developer continued use of the Open API following the posting of revised Terms of Use means that Developer accepts and agree to the changes. Developer must check this page frequently so that Developer is aware of any changes, and immediately discontinue access or use of the Open API if Developer does not agree to comply with the revised Terms of Use.
 
