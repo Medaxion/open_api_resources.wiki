@@ -47,7 +47,7 @@ Developer acknowledges and agrees that Medaxion or its nominee may, upon Medaxio
 
 **Ownership of IP.**
 
-Developer owns developments they create using the Open API. Medaxion owns the Open API, the Documentation, and all intellectual property rights therein, as well as any enhancements, improvements, modifications, updates or other derivatives thereof (such as enhancements to the Open API tools or the Documentation); provided, however, that Medaxion makes the Documentation available for viewing by the public via its website at https://openapi.medaxion.com. Any suggested improvements of the Open API or Documentation may become a part of such materials without any obligation or notice to the submitter.
+Developer owns developments they create using the Open API. Medaxion owns the Open API, the Documentation, and all intellectual property rights therein, as well as any enhancements, improvements, modifications, updates or other derivatives thereof (such as enhancements to the Open API tools or the Documentation); provided, however, that Medaxion makes the Documentation available for viewing by the public via its [website](https://github.com/Medaxion/open_api_resources/wiki/). Any suggested improvements of the Open API or Documentation may become a part of such materials without any obligation or notice to the submitter.
 
 **Disclaimer of Warranties.**
 
