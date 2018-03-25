@@ -1,4 +1,4 @@
-The Medaxion Application Programming Interface is available as a set of Restful Web Services to facilitate maximum compatibility with the widest range of partners and platforms. The API employs authentication to ensure that verified development partners are able to use the API in a secure environment and maintain patient privacy.
+The Medaxion Open Application Programming Interface (Open API) is available as a set of Restful Web Services to facilitate maximum compatibility with the widest range of partners and platforms. The API employs authentication to ensure that verified development partners are able to use the API in a secure environment and maintain patient privacy.
 
 For more information about the Medaxion Pulse Platform, please visit our website at http://medaxion.com.
 
