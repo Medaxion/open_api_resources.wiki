@@ -35,7 +35,7 @@ Developer must not access or use the Open API, Patient Data or Documentation in 
 
 **Documentation.**
 
-The Documentation provided is intended to comply in all respects with the requirements of MU. Developer may keep copies of the Documentation, and Developer may access the Documentation through the Medaxion Open API [website](https://github.com/Medaxion/open_api_resources/wiki/). A Developer wishing to share the Documentation must do so by linking other Developers to the Documentation hosted on the Medaxion website.
+The Documentation provided is intended to comply in all respects with the requirements of MU. Developer may keep copies of the Documentation, and Developer may access the Documentation through the [Medaxion Open API website](https://github.com/Medaxion/open_api_resources/wiki/). A Developer wishing to share the Documentation must do so by linking other Developers to the Documentation hosted on the Medaxion website.
 
 **Developer Registration.**
 
