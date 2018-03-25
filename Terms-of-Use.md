@@ -1,4 +1,4 @@
-**Medaxion Open API Terms of Use**
+**Medaxion Open API Terms of Use**  
 Last modified: March 28, 2018
 
 Medaxion, Inc. (“Medaxion”) maintains, operates and/or hosts the Medaxion Open API (the “Open API”) in compliance with the “Meaningful Use” Stage 3 requirements for API access to patient data promulgated by the Office of the National Coordinator for Health IT at 45 CFR § 170.315(g)(7)-(9) (“MU”). The following terms and conditions (“Terms of Use”) govern access to and use of (i) the Open API; (ii) any information about patients accessible through the Open API (“Patient Data”), and (iii) any and all manuals, instructions and other documents and materials that Medaxion provides or makes available in any form or medium which describe the functionality, components, features or requirements of the Open API, including any aspect of the configuration, integration, operation, use, support or maintenance thereof (“Documentation”).
