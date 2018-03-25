@@ -9,7 +9,7 @@ The Open API is offered and available only to a healthcare information system de
 
 **Changes to the Terms of Use.**
 
-Medaxion may revise and update these Terms of Use from time-to-time in our sole discretion. Changes are effective immediately when posted. Developer continued use of the Open API following the posting of revised Terms of Use means that Developer accepts and agree to the changes. Developer must check this page frequently so that Developer is aware of any changes, and immediately discontinue access or use of the Open API if Developer does not agree to comply with the revised Terms of Use.
+Medaxion may revise and update these Terms of Use from time-to-time at our sole discretion. Changes are effective immediately when posted. Developer continued use of the Open API following the posting of revised Terms of Use means that Developer accepts and agree to the changes. Developer must check this page frequently so that Developer is aware of any changes, and immediately discontinue access or use of the Open API if Developer does not agree to comply with the revised Terms of Use.
 
 **Limited License.**
 
@@ -39,7 +39,7 @@ The Documentation provided is intended to comply in all respects with the requir
 
 **Developer Registration.**
 
-To register as a Developer, a prospective Developer must email openapihelp@medaxion.com with business name, business address, primary business contact (first name, last name, job title, email and phone number), primary technical contact (first name, last name, job title, email and phone number), application name and description of application functionality. Once all of the necessary information has been received an access key will be provided by the Medaxion support team within 48 business hours.
+To register as a Developer, a prospective Developer must email support@medaxion.com with business name, business address, primary business contact (first name, last name, job title, email and phone number), primary technical contact (first name, last name, job title, email and phone number), application name and description of application functionality. Once all of the necessary information has been received an access key will be provided by the Medaxion support team within 48 business hours.
 
 **Monitoring Use.**
 
