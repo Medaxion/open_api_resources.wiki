@@ -22,16 +22,19 @@ Items that can be requested in regards to the patient.
 - medications
 - allergies
 - lab_results
+  - lab tests and results are grouped together
 - vital_signs
 - care_plan
 - procedures
 - immunizations
 - encounters
 - functional_cognitive
+  - functional and cognitive are grouped together
 - referral_reason
 - goals
 - health_concerns
 - assessment_and_plan
+  - assessment and plan are grouped together
 - care_team
 - medical_equipment
 - patient_name
