@@ -9,7 +9,7 @@ POST http://your.site/patient_portal_api/v1/patient_data
 | patient-identifier-hash | Medaxion Patient ID | [String](Data-Types) | Required |
 | start-date | Date of earliest data inclusion - this date uses time of 00:00 of scheduled at date and time of case | [Date](Data-Types) | Required |
 | end-date | Date of latest data inclusion - this date uses time of 23:59 of scheduled at date and time of case | [Date](Data-Types) | Required |
-| section | List of [Section(s)](Data-Types) to include | [Section Item](Data-Types) | Required |
+| section | List of [Section(s)](Data-Types) to include | [Section Item](Data-Types) | Optional |
 
 ## XML Request Structure
 
