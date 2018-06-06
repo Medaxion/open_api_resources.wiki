@@ -1,6 +1,6 @@
 ## URL
 
-POST http://your.site/patient_portal_api/v1/patient_data
+> POST https://your.site/patient_portal_api/v1/patient_data
 
 ## Parameters
 
