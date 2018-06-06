@@ -1,6 +1,6 @@
 ## URL
 
-> POST https://your.site/patient_portal_api/v1/patient_data
+> POST https://X:authorization_token@your_site.medaxion.com/patient_portal_api/v1/patient_data
 
 ## Parameters
 
