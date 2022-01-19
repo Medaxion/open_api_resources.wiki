@@ -8,6 +8,6 @@
   - [Patient Data](Patient-Data)
 - Case Manipulation Endpoints
   - [Find case endpoint](FindCase_v1)
-  - [Create case data endpoints](Create Endpoints)
-  - [Update case data endpoints](Update Endpoints)
-  - [Deletion endpoints](Delete Endpoints)
+  - [Create case data endpoints](Create-Endpoints)
+  - [Update case data endpoints](Update-Endpoints)
+  - [Deletion endpoints](Delete-Endpoints)
