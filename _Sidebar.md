@@ -1,6 +1,6 @@
 - [Getting Started](Getting-Started)
-- [Authorization Token](Authorization-Token)
-- [General](General)
+- [Use of Access Tokens](Authorization-Token)
+- General Guidance
   - [Data Types](Data-Types)
   - [Helpful Resources](Helpful-Resources)
 - [CCDA API](API)
