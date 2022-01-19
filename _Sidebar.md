@@ -3,7 +3,7 @@
 - General Guidance
   - [Data Types](Data-Types)
   - [Helpful Resources](Helpful-Resources)
-- [CCDA API](API)
+- CCDA API Endpoints
   - [Patient Token](Patient-Token)
   - [Patient Data](Patient-Data)
 - Case Manipulation Endpoints
