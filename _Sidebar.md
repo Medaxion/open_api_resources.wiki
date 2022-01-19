@@ -3,6 +3,6 @@
 - [General](General)
   - [Data Types](Data-Types)
   - [Helpful Resources](Helpful-Resources)
-- [API](API)
+- [CCDA API](API)
   - [Patient Token](Patient-Token)
   - [Patient Data](Patient-Data)
