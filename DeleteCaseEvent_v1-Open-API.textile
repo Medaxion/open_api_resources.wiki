@@ -1,0 +1,34 @@
+h1. Delete Case Event
+
+
+<pre><code>DELETE => X:{schedule_token}@/open_api/v1/cases/case_id/events/1234.(xml|json)</pre></code>
+
+
+
+h2. No Content
+
+
+h2. Unprocessable Entity
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293932</id>
+  <synthetic-case-id>database-unnamed-293932</synthetic-case-id>
+  <events type="array">
+    <event>
+      <id type="integer">726515</id>
+      <errors type="array">
+        <error>This event is irreversible and cannot be deleted</error>
+      </errors>
+    </event>
+  </events>
+</case>
+
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|204|_(No Content_|
+|401|_(Unauthorized)_|
+|404|Case or Event Not Found|
+|422|_(Unprocessable Entity)_|

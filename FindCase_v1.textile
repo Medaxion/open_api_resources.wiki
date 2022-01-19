@@ -1,0 +1,199 @@
+Find case based on the following criteria
+
+* Ops Data
+* Patient Name &amp; DOB
+* Case Number
+* Patient Number
+* Status
+* Location ID
+* Location Tag (requires Location ID)
+* Timestamps
+
+Query must include at least one of Ops Data, Patient Name &amp; DOB, Case Number, or Patient Number. All cases that match any of these parameters will be returned, unless...
+
+Optionally, query may also include any of Status, Location ID, Location Tag, and/or Specify date range for &#42;&#95;at (postop&#95;at, scheduled&#95;at, etc). Only cases that match all of these parameters (if provided) will be returned.
+
+XML and JSON are supported.
+
+h2(#url). URL
+
+bq. POST https://X:authorization&#95;token&#64;your&#95;site.medaxion.com/open&#95;api/v1/case&#95;queries.(xml&#124;json)
+
+
+
+Include the 'Content&#45;Type' header in your request with 'application/xml' or 'application/json' as appropriate. Include one of the following request structures in the body of your request.
+
+h2(#xml-request-structure). XML Request Structure
+
+bc(xml). <query>
+   <status>POSTOP</status>
+   <location_id>42</location_id>
+   <postop-at>
+      <begin type='datetime'>201902241930</begin>
+      <end type='datetime'>202003241930</end>
+   </postop-at> #(and/or any other *_at column on the cases table)
+   <ops-data type='aray'>
+     <ops-data-datum hidden="true" case_identifier="true">
+       <key>lorem</key>
+       <value>ipsum</value>
+     </ops-data-datum>
+   </ops-data>
+   <patient-first-name>Timothy</patient-first-name>
+   <patient-last-name>Lombart</patient-last-name>
+   <patient-dob type="date">20120102</patient-dob>
+   <patient-number>M12</patient-number>
+   <case-number>ABC456</case-number>
+</query>
+
+
+h2(#json-request-structure). JSON Request Structure
+
+bc(json). { "query": { 
+   "status": "POSTOP",
+   "location_id": "42",
+   "postop_at": {
+      "begin": "201902241930",
+      "end": "202003241930"
+   },
+   "ops_data": [
+     {
+       "hidden": "true",
+       "case_identifier": "true",
+       "key": "lorem",
+       "value": "ipsum"
+     }
+   ],
+   "patient_first_name": "Timothy",
+   "patient_last_name": "Lombart",
+   "patient_dob": "20120102",
+   "patient_number": "M12",
+   "case_number": "ABC456",
+}
+
+
+h2(#response-codes). Response Codes
+
+* 201 &#45; Success
+* 404 &#45; Case could not be located.
+* 500 &#45; Something unexpected happened.
+
+h2(#response-format). Response Format
+
+h3(#xml). XML
+
+bc(xml). <?xml version="1.0" encoding="UTF-8"?>
+<cases type="array">
+  <case>
+    <case-id type="integer">288723</case-id>
+    <schema>lorem-ipsum</schema>
+    <synthetic-case-id>lorem-ipsum-288723</synthetic-case-id>
+    <case-number>R00022542</case-number>
+    <billing-account-number>7778889990</billing-account-number>
+    <custom-entries type="array">
+      <custom-entry>
+        <value>VR13631521</value>
+        <sysid>prepay_acct</sysid>
+        <label>Prepay Acct</label>
+      </custom-entry>
+    </custom-entries>
+    <scheduled-at type="dateTime">2020-06-12T20:00:00Z</scheduled-at>
+    <scheduled-end-at type="dateTime">2020-06-12T20:30:00Z</scheduled-end-at>
+    <updated-at type="dateTime">2020-06-11T22:57:49Z</updated-at>
+    <arrived-at nil="true"/>
+    <intraop-at nil="true"/>
+    <postop-at nil="true"/>
+    <ready-at nil="true"/>
+    <cancelled-at type="dateTime">2020-06-11T04:30:11Z</cancelled-at>
+    <abandoned-at nil="true"/>
+    <discharged-at nil="true"/>
+    <status>CANCELLED</status>
+    <sex>Undifferentiated</sex>
+    <scheduled-procedure>Hernia Repair</scheduled-procedure>
+    <preop-assessment-complete type="boolean">true</preop-assessment-complete>
+    <location>
+      <name>Valley Hills</name>
+      <number nil="true"/>
+      <location-id type="integer">312</location-id>
+      <location-tag>
+        <name nil="true"/>
+        <number>001</number>
+        <sysid>gi</sysid>
+        <syslabel>Valley Hills GI</syslabel>
+      </location-tag>
+    </location>
+    <patient>
+      <patient-id type="integer">294771</patient-id>
+      <patient-number>M0002545</patient-number>
+      <first-name>Timothy</first-name>
+      <last-name>Lombart</last-name>
+      <middle-name></middle-name>
+      <date-of-birth type="dateTime">1984-09-06T06:00:00Z</date-of-birth>
+      <phone-number>1234567890</phone-number>
+      <zip-code>11111</zip-code>
+      <email>somebody@nowhere.not</email>
+    </patient>
+    <ops-data type="array">
+      <ops-datum>
+        <key>lorem</key>
+        <value>ipsum</value>
+        <hidden type="boolean">true</hidden>
+      </ops-datum>
+    </ops-data>
+  </case>
+</cases>
+
+
+h3(#json). JSON
+
+bc(json). {"cases":[
+  {"case-id":189613,
+   "schema":"lorem-ipsum",
+   "synthetic-case-id":"lorem-ipsum-189613",
+   "case-number":"R00022542",
+   "billing-account-number":"7778889990",
+   "custom-entries":[
+     {"value":"VR13631521",
+      "sysid":"prepay_acct",
+      "label":"Prepay Acct"}
+   ],
+   "scheduled-at":"2020-03-10T20:00:00Z",
+   "scheduled-end-at":"2020-03-10T20:30:00Z",
+   "updated-at":"2020-03-11T22:57:49Z",
+   "arrived-at":null,
+   "intraop-at":null,
+   "postop-at":null,
+   "ready-at":null,
+   "cancelled-at":"2020-03-11T04:30:11Z",
+   "abandoned-at":null,
+   "discharged-at":null,
+   "status":"CANCELLED",
+   "sex":"Undifferentiated",
+   "scheduled-procedure":"Hernia Repair",
+   "preop-assessment-complete":true,
+   "location":{   
+     "name":"Valley Hils",
+     "number":null,
+     "location-id":312,
+     "location-tag":{
+       "name":null,
+       "number":"001",
+       "sysid":"gi",
+       "syslabel":"Valley Hills GI"
+     }
+   },
+   "patient":{
+     "patient-id":294771,
+     "patient-number":"M0002545",
+     "first-name":"Timothy",
+     "last-name":"Lombart",
+     "middle-name":"",
+     "date-of-birth":"1991-01-01T06:00:00Z",
+     "phone-number":"1234567890",
+     "zip-code":"11111",
+     "email":"someone@nowhere.not"
+   },
+   "ops-data":[
+     {"key":"lorem","value":"ipsum","hidden":true}
+   ]}
+]}
+

@@ -1,0 +1,129 @@
+h1. Update Case Executable Forms
+
+
+Update Case Executable Forms is an update case call that is ADDITIVE.
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/case_id/case_executable_forms.(xml|json)</pre></code>
+
+If the case has been updated, the return code will be *200*. On return code *200* the response body will contain the case id and synthetic case id (schema + case id), as well as an array of case executable forms  with their executable form sysids. Successfully created case executable forms will include a case executable form ID. Case executable forms that could not be created will include error messages.
+
+If the case cannot be found, the return code will be *404*.
+
+If errors are encountered that prevent processing of the request, error details should be returned along with response *422* (Unprocessable Entity).
+
+
+
+bc.. <case>
+  <id type="integer">292236</id>
+  <synthetic-case-id>database-unnamed-292236</synthetic-case-id>
+  <case-executable-forms type="array">
+    <case-executable-form>
+      <executable-form-sysid>Consent_cci</executable-form-sysid>
+      <id type="integer">676</id>
+    </case-executable-form>
+    <case-executable-form>
+      <executable-form-sysid>test_required</executable-form-sysid>
+      <id type="integer">677</id>
+    </case-executable-form>
+    <case-executable-form>
+      <executable-form-sysid nil="true" />
+      <errors type="array">
+        <error>Executable form can't be blank</error>
+        <error>Executable form sysid can't be found</error>
+      </errors>
+    </case-executable-form>
+  </case-executable-forms>
+</case>
+
+
+{
+  "case": {
+    "id": 292236,
+    "synthetic_case_id": "database-unnamed-292236",
+    "case_executable_forms": [
+      {
+        "executable_form_sysid": "Consent_cci",
+        "id": 678
+      },
+      {
+        "executable_form_sysid": "test_required",
+        "id": 679
+      },
+      {
+        "executable_form_sysid": null,
+        "errors": [
+          "Executable form can't be blank",
+          "Executable form sysid can't be found"
+        ]
+      }
+    ]
+  }
+}
+
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|200|_(xml or json message as above)_|
+|404|Case Not Found|
+|422|_(Unprocessable Entity)_|
+
+h2(#parameters). Parameters for UpdateCaseExecutableForms
+
+h3. Sample Payloads
+
+h4. Sample XML
+
+bc.. <case>
+<case>
+  <case-executable-forms type="array">
+    <case-executable-form>
+      <executable-form-sysid>Consent_cci</executable-form-sysid>
+      <executed-at type="datetime">20150505060000</executed-at>
+      <pdf-bytes>
+        <base64-encoded-pdf-bytes />
+      </pdf-bytes>
+    </case-executable-form>
+    <case-executable-form>
+      <executable-form-sysid>test_required</executable-form-sysid>
+      <pdf-bytes>
+        <base64-encoded-pdf-bytes />
+      </pdf-bytes>
+    </case-executable-form>
+    <case-executable-form>
+      <executable-form-sysid></executable-form-sysid>
+      <pdf-bytes>
+      </pdf-bytes>
+    </case-executable-form>
+  </case-executable-forms>
+</case>
+
+h4. Sample JSON
+
+<pre>
+{
+  "case": {
+    "case_executable_forms": [
+      {
+        "executable_form_sysid": "Consent_cci",
+        "executed_at": "2015-05-05 06:00:00 UTC",
+        "pdf_bytes": "< BASE64-ENCODED-BYTES >"
+      },
+      {
+        "executable_form_sysid": "test_required",
+        "pdf_bytes": "< BASE64-ENCODED-BYTES >"
+      },
+      {
+        "executable_form_sysid": null,
+        "pdf_bytes": "\n      "
+      }
+    ]
+  }
+}
+</pre>
+
+h3. Element Specifics:
+
+h4. Executed At (Optional):
+
+If Executed At is not provided it will be set to the time of the request.

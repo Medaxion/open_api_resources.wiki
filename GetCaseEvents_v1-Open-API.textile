@@ -1,0 +1,49 @@
+h1. Get Case Events
+
+
+
+<pre><code>GET => X:{schedule_token}@/open_api/v1/cases/case_id/events.(xml|json)</pre></code>
+
+
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293932</id>
+  <synthetic-case-id>database-unnamed-293932</synthetic-case-id>
+  <events type="array">
+    <event>
+      <id type="integer">726514</id>
+      <performed-at type="dateTime">2021-05-21T15:35:51Z</performed-at>
+      <event-type-sysid>patient_arrived</event-type-sysid>
+      <comment-body nil="true" />
+    </event>
+    <event>
+      <id type="integer">726515</id>
+      <performed-at type="dateTime">2021-05-21T15:35:56Z</performed-at>
+      <event-type-sysid>anesthesia_start</event-type-sysid>
+      <comment-body nil="true" />
+    </event>
+    <event>
+      <id type="integer">726516</id>
+      <performed-at type="dateTime">2021-05-21T15:36:59Z</performed-at>
+      <event-type-sysid>anesthesia_stop</event-type-sysid>
+      <comment-body nil="true" />
+    </event>
+    <event>
+      <id type="integer">726539</id>
+      <performed-at type="dateTime">2021-05-21T15:35:00Z</performed-at>
+      <event-type-sysid>see_comment</event-type-sysid>
+      <comment-body>This is a comment</comment-body>
+    </event>
+  </events>
+</case>
+
+
+
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|200|_(xml or json message as above)_|
+|404|Case Not Found|
+|401|_(Unauthorized)_|

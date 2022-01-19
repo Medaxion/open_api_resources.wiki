@@ -1,0 +1,48 @@
+h1. Update Case Event
+
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/case_id/events/1234.(xml|json)</pre></code>
+
+
+
+h2. No Content
+
+
+h2. Unprocessable Entity
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293932</id>
+  <synthetic-case-id>database-unnamed-293932</synthetic-case-id>
+  <events type="array">
+    <event>
+      <id type="integer">726514</id>
+      <event-type-sysid>patient_arrived</event-type-sysid>
+      <errors type="array">
+        <error>Performed at cannot occur after anesthesia start</error>
+      </errors>
+    </event>
+  </events>
+</case>
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|204|_(No Content_|
+|401|_(Unauthorized)_|
+|404|Case or Event Not Found|
+|422|_(Unprocessable Entity)_|
+
+h3. Sample Payloads
+
+h4. Sample XML
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <event>
+    <performed-at type="dateTime">2021-05-21T15:02:00Z</performed-at>
+    <event-type-sysid>see_comment</event-type-sysid>
+    <comment-body>This is the updated comment</comment-body>
+  </event>
+</case>
+

@@ -1,0 +1,50 @@
+h1. Update Case Provider
+
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/case_id/providers/1234.(xml|json)</pre></code>
+
+
+
+h2. No Content
+
+
+h2. Unprocessable Entity
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293941</id>
+  <synthetic-case-id>database-unnamed-293941</synthetic-case-id>
+  <assignments type="array">
+    <assignment>
+      <id type="integer">380206</id>
+      <role>Provider</role>
+      <errors type="array">
+        <error>Ended at cannot be equal to start time</error>
+        <error>Started at cannot be equal to anesthesia stop</error>
+      </errors>
+    </assignment>
+  </assignments>
+</case>
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|204|_(No Content_|
+|401|_(Unauthorized)_|
+|404|Case or Assignment Not Found|
+|422|_(Unprocessable Entity)_|
+
+h3. Sample Payloads
+
+h4. Sample XML
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <assignment>
+    <started-at type="dateTime">2021-06-08T15:02:00Z</started-at>
+    <first-name>Dyer Rodes</first-name>
+    <last-name>*Admin</last-name>
+    <npi>1003813593</npi>
+  </assignment>
+</case>
+

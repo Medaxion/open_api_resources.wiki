@@ -1,0 +1,69 @@
+h1. UpdateCase
+
+
+Update case is ADDITIVE changing values which are sent, and will accept blank values where appropriate to the models base validations, replacing any current value with an empty string in such a case. For XML, an empty element is considered blank. For JSON, both an empty string and a literal `null` are considered blank. Blanks can be sent for the following elements:
+
+room
+postop-room
+number
+patient-number
+in-out-patient
+procedure
+diagnosis
+anesthetic-type
+height
+weight
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/1235.(xml|json)</pre></code>
+
+"Parameters are described on CreateCase.":#[[CreateCase_v1 Open API]]
+
+If the case has been updated, the return code will be *200*.
+
+If errors are encountered that prevent processing of the request, error details should be returned along with response *422* (Unprocessable Entity).
+
+On return code *200* or *312* the response body will contain the case id and synthetic case id (schema + case id)
+
+bc.. <case>
+  <id>1235</id>
+  <synthetic-id>prod-gca-1235</synthetic-id>
+</case>
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|202|_(no message, successfully updated case)_|
+|400|_(XML or JSON parse errors)_|
+|404|Not Found|
+|422|_(Case and related model validation errors)_|
+
+^1^ When invalid data is POSTed, we do not always want that to prevent the creation or update of domain objects. When we can create domain objects by ignoring invalid data, we return this custom 312 status with a description including the affected attributes.
+
+h2. Cancelling a Case
+
+If the case has been cancelled, the call will return code *200*; if the case could not be cancelled because it is "in progress" or has been cancelled or abandoned, the return code will be *309*. 
+
+Sending  @<status>cancelled</status>@ will set the status, the cancelled_at timestamp, and a cancellation_reason.sysid of "facility_schedule_feed" for the practice.
+
+In Mirth, a channel must be configured to follow the logic found in the mdxn_POSTToScheduleAPI code template, which requires a "true" or "false" value to be passed for "cancelCase", and also, the caseid value passed to the channelMap variable.
+
+h3. Element Specifics different than CreateCase:
+
+h4. Location ID (Optional):
+
+The location-id is optional on the update case. If the case needs to be moved to a new location the location-id will be required.
+
+h4. Location-Tag (Optional):
+
+Similar to location-id it is optional on the update case unless the case needs to be moved to a new location-tag.
+If the @location-tag@ does not align to a sysid for that location, the entire message will be rejected (422).
+
+Many clients setup their practices so that one of the locations has an empty @location-tag@, thereby making it the default location for when messages don't contain a @location-tag@.
+
+h4. Status (Optional):
+
+The valid values for this element is confirmed, unconfirmed or cancelled. 
+
+h4. cancellation-reason-sysid (optional):
+
+If provided, will update the cancellation reason for cancelled cases. If provided with a cancelled status, it will find and set the cancellation reason based on the sysid. When the status is set to cancelled without a cancellation-reason-sysid, it defaults to facility_schedule_feed.

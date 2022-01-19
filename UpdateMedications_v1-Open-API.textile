@@ -1,0 +1,92 @@
+h1. Update Medications
+
+
+Update Medications is an update case call that is ADDITIVE or will change values for existing medications. 
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/case_id/medications.(xml|json)</pre></code>
+
+If the case has been updated, the return code will be *202*.
+
+If errors are encountered that prevent processing of the request, error details should be returned along with response *422* (Unprocessable Entity).
+
+On return code *200* the response body will contain the case id and synthetic case id (schema + case id)
+
+bc.. <case>
+  <id>1235</id>
+  <synthetic-id>prod-gca-1235</synthetic-id>
+</case>
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|202|_(no message, successfully updated case)_|
+|404|Not Found|
+|422|_(Case and related model validation errors)_|
+
+h2(#parameters). Parameters for UpdateMedications
+
+h3. Sample XML
+
+bc.. <case>
+  <target-medication-comment-sysid>unmatched-inbound-medication-item</target-medication-comment-sysid>
+  <source>channel name</source>
+  <medications type="array">
+    <medication>
+      <code>4502</code>
+      <name>Flurbiprofen</name>
+      <dose>100</dose>
+      <dose-unit>mg</dose-unit>
+      <administration-unit>C42887</administration-unit>
+      <route>C38226</route>
+      <signatura>Twice a Day</signatura>
+      <instructions>100 mg Oral Tablet Twice a Day By Mouth</instructions>
+      <status>active</status>
+    </medication>
+  </medications>
+</case>
+
+h3. Element Specifics:
+
+h4. Source (Optional): 
+
+Source allows Pulse to indicate in the audits and case change log where the data was created from. Normally, this is the channel name.
+
+h4. Target Medication Comment Sysid (Optional):
+
+This allows a practice, if configured, to have unmatched medications populate into a free-text Medical History Item Type. This data is formatted to include all the data sent, example: Medication : Fentanyl : 100 : mg : Tablet : Oral : Take one tablet, twice per day.
+
+h4. Code (Optional):
+
+This defines which code to use to find the matching medication. If left off and target-medication-comment-sysid is included, it will place the information in the free-text field of the medical history item. 
+
+h4. Name (Optional):
+
+This is the name of the medication, not needed for creating a medication, but is needed if it goes in as unmatched in medical history item.
+
+h4. Dose (Optional):
+
+This is the dose of the medication, not needed for creating a medication.
+
+h4. Dose Unit (Optional):
+
+This is the dose unit concept code of the medication, not needed for creating a medication.
+
+h4. Administration Unit (Optional):
+
+This is the form concept code of the medication, not needed for creating a medication.
+
+h4. Route (Optional):
+
+This is the route concept code of the medication, not needed for creating a medication.
+
+h4. Signatura (Optional):
+
+This is the signatura for the medication, not needed for creating a medication.
+
+h4. Instructions (Optional):
+
+This is the instructions for the medication, not needed for creating a medication.
+
+h4. Status (Optional):
+
+This is the status concept code for the medication, not needed for creating a medication. Status will default to Active if not populated or present.

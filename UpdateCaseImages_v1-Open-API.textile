@@ -1,0 +1,134 @@
+h1. Update Case Images
+
+
+Update Case Images is an update case call that is ADDITIVE.
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/case_id/case_images.(xml|json)</pre></code>
+
+If the case has been updated, the return code will be *200*. On return code *200* the response body will contain the case id and synthetic case id (schema + case id), as well as an array of images with their image label sysids. Successfully created images will include an image ID. Images that could not be created will include error messages.
+
+If the case cannot be found, the return code will be *404*.
+
+If errors are encountered that prevent processing of the request, error details should be returned along with response *422* (Unprocessable Entity).
+
+
+
+bc.. <case>
+  <id type="integer">292236</id>
+  <synthetic-case-id>database-unnamed-292236</synthetic-case-id>
+  <images type="array">
+    <image>
+      <image-label-sysid>hipaa</image-label-sysid>
+      <id type="integer">940</id>
+    </image>
+    <image>
+      <image-label-sysid>dentition</image-label-sysid>
+      <id type="integer">941</id>
+    </image>
+    <image>
+      <image-label-sysid>does_not_exist</image-label-sysid>
+      <errors type="array">
+        <error>Image label can't be blank</error>
+        <error>Image can't be blank</error>
+        <error>Image label sysid can't be found</error>
+      </errors>
+    </image>
+  </images>
+</case>
+
+
+{
+  "case": {
+    "id": 292236,
+    "synthetic_case_id": "database-unnamed-292236",
+    "images": [
+      {
+        "image_label_sysid": "hipaa",
+        "id": 942
+      },
+      {
+        "image_label_sysid": "dentition",
+        "id": 943
+      },
+      {
+        "image_label_sysid": "does_not_exist",
+        "errors": [
+          "Image label can't be blank",
+          "Image can't be blank",
+          "Image label sysid can't be found"
+        ]
+      }
+    ]
+  }
+}
+
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|200|_(xml or json message as above)_|
+|404|Case Not Found|
+|422|_(Unprocessable Entity)_|
+
+h2(#parameters). Parameters for UpdateCaseImages
+
+h3. Sample Payloads
+
+h4. Sample XML
+
+bc.. <case>
+  <images type="array">
+    <image>
+      <image-label-sysid>hipaa</image-label-sysid>
+      <image-attributes>loose tooth, missing tooth,top</image-attributes>
+      <notes>These are some notes.</notes>
+      <taken-at type="datetime">20150505060000</taken-at>
+      <image-bytes>
+        <base64-encododed-image-bytes />
+      </image-bytes>
+    </image>
+    <image>
+      <image-label-sysid>dentition</image-label-sysid>
+      <image-attributes>top</image-attributes>
+      <notes>These are some notes on the one without take at.</notes>
+      <image-bytes>
+        <base64-encododed-image-bytes />
+      </image-bytes>
+    </image>
+    <image>
+      <image-label-sysid>does_not_exist</image-label-sysid>
+    </image>
+  </images>
+</case>
+
+h4. Sample JSON
+<pre>
+{
+  "case": {
+    "images": [
+      {
+        "image_label_sysid": "hipaa",
+        "image_attributes": "loose tooth, missing tooth,top",
+        "notes": "These are some notes.",
+        "taken_at": "2015-05-05 06:00:00 UTC",
+        "image_bytes": "< BASE64-ENCODED-BYTES >"
+      },
+      {
+        "image_label_sysid": "dentition",
+        "image_attributes": "top",
+        "notes": "These are some notes on the one without take at.",
+        "image_bytes": "< BASE64-ENCODED-BYTES >"
+      },
+      {
+        "image_label_sysid": "does_not_exist"
+      }
+    ]
+  }
+}
+</pre>
+
+h3. Element Specifics:
+
+h4. Taken At (Optional):
+
+If Taken At is not provided it will be set to the time of the request.

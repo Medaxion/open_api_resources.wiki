@@ -1,0 +1,111 @@
+h1. Create Case Events
+
+
+Create Case Events is (technically) an update case call that is ADDITIVE.
+
+<pre><code>PUT => X:{schedule_token}@/open_api/v1/cases/case_id/case_events.(xml|json)</pre></code>
+
+If the case has been updated, the return code will be *200*. On return code *200* the response body will contain the case id and synthetic case id (schema + case id), as well as an array of events with their event type sysids. Successfully created events will include an event ID. Events that could not be created will include error messages.
+
+If the case cannot be found, the return code will be *404*.
+
+If the case has no provider, the call is rejected, returning a *409* (Conflict) and an error message.
+
+If errors are encountered that prevent processing of the request, error details should be returned along with response *422* (Unprocessable Entity). Presently this happens when the start anesthesia and stop anesthesia times are provided and one or both of them are not successfully created. Start/Stop times must succeed, or all changes are rolled back.
+
+
+h2. OK
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293943</id>
+  <synthetic-case-id>database-unnamed-293943</synthetic-case-id>
+  <events type="array">
+    <event>
+      <event-type-sysid>anesthesia_start</event-type-sysid>
+      <id type="integer">726542</id>
+    </event>
+    <event>
+      <event-type-sysid>anesthesia_stop</event-type-sysid>
+      <id type="integer">726543</id>
+    </event>
+    <event>
+      <event-type-sysid>see_comment</event-type-sysid>
+      <id type="integer">726544</id>
+    </event>
+  </events>
+</case>
+
+h2. Conflict
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293943</id>
+  <synthetic-case-id>database-unnamed-293943</synthetic-case-id>
+  <events type="array" />
+  <errors type="array">
+    <error>Providers must be set on case</error>
+  </errors>
+</case>
+
+h2. Unprocessable Entity
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <id type="integer">293934</id>
+  <synthetic-case-id>database-unnamed-293934</synthetic-case-id>
+  <events type="array">
+    <event>
+      <event-type-sysid>anesthesia_start</event-type-sysid>
+      <id type="integer">726545</id>
+    </event>
+    <event>
+      <event-type-sysid>anesthesia_stop</event-type-sysid>
+      <errors type="array">
+        <error>Performed at cannot occur before anesthesia start</error>
+        <error>Anesthesia stop cannot preceed the start time for the last provider/supervisor on the case</error>
+      </errors>
+    </event>
+  </events>
+  <errors type="array">
+    <error>Critical events creation must succeed. Transaction rolled back.</error>
+  </errors>
+</case>
+
+
+h5. Status Codes / Messages
+
+|Response Code|Response Message|
+|200|_(xml or json message as above)_|
+|404|Case Not Found|
+|409|_(Conflict: Case has no provider)_|
+|422|_(Unprocessable Entity)_|
+
+h2(#parameters). Parameters for UpdateCaseEvents
+
+h3. Sample Payloads
+
+h4. Sample XML
+
+bc.. <?xml version="1.0" encoding="utf-8"?>
+<case>
+  <events type="array">
+    <event>
+      <id type="integer">726515</id>
+      <performed-at type="dateTime">2021-06-22T15:35:56Z</performed-at>
+      <event-type-sysid>anesthesia_start</event-type-sysid>
+    </event>
+    <event>
+      <id type="integer">726516</id>
+      <performed-at type="dateTime">2021-06-22T15:36:59Z</performed-at>
+      <event-type-sysid>anesthesia_stop</event-type-sysid>
+    </event>
+    <event>
+      <id type="integer">726539</id>
+      <performed-at type="dateTime">2021-06-22T15:35:00Z</performed-at>
+      <event-type-sysid>see_comment</event-type-sysid>
+      <comment-body>This is a comment</comment-body>
+    </event>
+  </events>
+</case>
+

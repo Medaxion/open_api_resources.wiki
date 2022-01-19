@@ -1,0 +1,288 @@
+Get a case export using the case ID.
+
+The export is configurable.
+
+When set true the following *flags* provide additional content:
+
+* include&#45;privileged (include&#95;privileged in JSON, include privileged case/hx items)
+* include&#45;images (include&#95;images in JSON, include images and anesthesia record if generated)
+* generate&#45;pdfs (generate&#95;pdfs in JSON, generate Anesthesia/Encounter Records if not generated yet, to be used with include&#45;images)
+* include&#45;separate&#45;page&#45;sections (include&#95;separate&#95;page&#95;sections in JSON, include individual pdfs for each section flagged to be printed on a separate page)
+* include&#45;billing&#45;forms (include&#95;billing&#95;forms in JSON, include base64 encoded case executable forms whose corresponding exectuable form has attach&#95;to&#95;billing&#95;sheet: true. include&#45;images must also be true)
+* regenerate&#45;pdfs (regenerate&#95;pdfs in JSON, regenerate Anesthesia/Encounter Records, to be used with include&#45;images)
+
+When the value for each flag is true, the content will be provided. When false, it will be omitted. By default (when the flag element/key is missing) the value is false.
+
+It is also possible to specify optional sections (see below), corresponding to elements/keys in the response body for inclusion. When one or more sections are specified in this way, the response will include all the base sections (also detailed below) plus the specified optional sections. When no sections are specified, all sections are provided. If only the base sections are wanted, a dummy optional section can be provided (examples to follow).
+
+XML and JSON are supported.
+
+h2(#base-sections). Base Sections
+
+* schema
+* custom&#45;entries
+* scheduled&#45;at
+* synthetic&#45;case&#45;id
+* case&#45;id
+* status
+* practice
+* scheduled&#45;procedure
+* emergency
+* created&#45;from
+* updated&#45;at
+* arrived&#45;at
+* intraop&#45;at
+* postop&#45;at
+* discharged&#45;at
+* ready&#45;at
+* abandoned&#45;case&#45;alert&#45;sent&#45;at
+* most&#45;recent&#45;event&#45;at
+* most&#45;recent&#45;event&#45;id
+* preop&#45;assessment&#45;complete
+* reviewed
+* has&#45;errors
+* has&#45;changes
+* cancelled&#45;at
+* abandoned&#45;at
+* asa&#45;classification
+* is&#45;complete
+* practice&#45;template&#45;id
+* current&#45;meds&#45;reconciled&#45;at
+* current&#45;allergies&#45;reconciled&#45;at
+* problems&#45;reconciled&#45;at
+* location
+* case&#45;number
+* weight
+* height
+* bmi
+* billing&#45;account&#45;number
+* sex
+* no&#45;current&#45;allergies
+* no&#45;current&#45;meds
+* age&#45;when&#45;scheduled
+* scheduled&#45;diagnosis
+* in&#45;out&#45;status
+* record&#45;starts&#45;at
+* record&#45;stops&#45;at
+* scheduled&#45;end&#45;at
+* patient
+
+h2(#optional-sections). Optional Sections
+
+* allergies
+* anesthetic&#45;types
+* assignments
+* assistor
+* blood&#45;product&#45;administrations
+* care&#45;plan
+* case&#45;items
+* cds&#45;alerts
+* cognitive&#45;statuses
+* comments
+* cpts
+* crystalloid&#45;administrations
+* current&#45;medications
+* demographics&#45;and&#45;insurance&#45;data
+* drug&#45;administrations
+* encounters
+* ethnicity
+* events
+* fluids&#45;out
+* functional&#45;statuses
+* handheld&#45;notes
+* handheld&#45;notes&#45;updated&#45;at
+* hl7&#45;messages
+* icd9s
+* icd10s
+* immunizations
+* labs
+* lab&#45;tests
+* language
+* medical&#45;history&#45;items
+* medication&#45;orders
+* monitors
+* operating&#45;room
+* ops&#45;data
+* patient&#45;label
+* pharmacy
+* procedures
+* primary&#45;clinician
+* provider
+* qa&#45;form
+* races
+* radiology&#45;orders
+* reason&#45;for&#45;referral
+* signatures
+* smoking&#45;started&#45;at
+* smoking&#45;stopped&#45;at
+* smoking&#45;status
+* supervisor
+* surgeons
+* transition&#45;of&#45;care&#45;documents
+* vitals
+* anesthesia&#45;record (if include&#45;images is sent)
+* billing&#45;images (if include&#45;images is sent)
+* billing&#45;sheet (if include&#45;images is sent)
+
+h2(#url). URL
+
+bq. POST https://X:authorization&#95;token&#64;your&#95;site.medaxion.com/open&#95;api/v1/case&#95;exports.(xml&#124;json)
+
+
+
+Include the 'Content&#45;Type' header in your request with 'application/xml' or 'application/json' as appropriate. Include one of the following request structures in the body of your request.
+
+h2(#xml-request-structure). XML Request Structure
+
+h3(#complete-export-no-optional-sections-provided). Complete Export (No Optional Sections Provided)
+
+bc(xml). <?xml version="1.0" encoding="UTF-8"?>
+<case-export>
+  <case-id>291100</case-id>
+</case-export>
+
+
+N.B. In the above case, all flags are false by default.
+
+h3(#base-plus-provided-sections). Base Plus Provided Sections
+
+bc(xml). <?xml version="1.0" encoding="UTF-8"?>
+<case-export>
+  <case-id>291100</case-id>
+  <include-privileged type="boolean">true</include-privileged>
+  <section>assignments</section>
+  <section>assistor</section>
+</case-export>
+
+
+In this case, the base sections, plus assistor and assignments will be provided. The include&#45;privileged flag is true. The other flags are false.
+
+h3(#base-sections-only). Base Sections Only
+
+bc(xml). <case-export>
+  <case-id>291100</case-id>
+  <section>base-only</section>
+</case-export>
+
+
+This will export only the base sections. All flags are false.
+
+h2(#json-request-structure). JSON Request Structure
+
+h3(#complete-export-no-optional-sections-provided-1). Complete Export (No Optional Sections Provided)
+
+bc(json). {"case_export":{"case_id":291100}}
+
+
+h3(#base-plus-provided-sections-1). Base Plus Provided Sections
+
+bc(json). {"case_export":{"case_id":291100,"include_privileged":true,"section":["assignments","assistor"]}}
+
+
+h3(#base-sections-only-1). Base Sections Only
+
+bc(json). {"case_export":{"case_id":291100,"section":["base_only"]}}
+
+
+h2(#response-codes). Response Codes
+
+* 201 &#45; Success
+* 404 &#45; Case could not be located.
+* 500 &#45; Something unexpected happened.
+
+h2(#response-format). Response Format
+
+h3(#xml). XML
+
+bc(xml). <case>
+  <schema>database-unnamed</schema>
+  <custom-entries type="array">
+  </custom-entries>
+  <case-info>
+    <scheduled-at>2020-10-30T13:46:56-04:00</scheduled-at>
+    <synthetic-case-id>database-unnamed-291100</synthetic-case-id>
+    <case-id>291100</case-id>
+    <status>PREARRIVE</status>
+    <practice>
+      <name>TEST</name>
+      <address1>Phymed</address1>
+      <address2>110 29th Avenue North, Suite 202</address2>
+      <city>Nashville</city>
+      <state>TN</state>
+      <zip>37203</zip>
+      <tin>123456789</tin>
+      <ccn></ccn>
+    </practice>
+    <scheduled-procedure/>
+    <emergency>no</emergency>
+    <created-from>mobile</created-from>
+    <updated-at>2020-10-30T13:47:35-04:00</updated-at>
+    <arrived-at/>
+    <intraop-at/>
+    <postop-at/>
+    <discharged-at/>
+    <ready-at/>
+    <abandoned-case-alert-sent-at/>
+    <most-recent-event-at/>
+    <most-recent-event-id/>
+    <preop-assessment-complete>no</preop-assessment-complete>
+    <reviewed>no</reviewed>
+    <has-errors>no</has-errors>
+    <has-changes>no</has-changes>
+    <cancelled-at/>
+    <abandoned-at/>
+    <is-complete>no</is-complete>
+    <practice-template-id/>
+    <current-meds-reconciled-at/>
+    <current-allergies-reconciled-at/>
+    <problems-reconciled-at/>
+    <location>
+      <name>CMC Atrium</name>
+      <number>PR TEST</number>
+    </location>
+    <case-number/>
+    <height/>
+    <weight/>
+    <bmi/>
+    <billing-account-number/>
+    <sex/>
+    <no-current-allergies/>
+    <no-current-meds/>
+    <age-when-scheduled>120.83</age-when-scheduled>
+    <billing-codes type="array">
+    </billing-codes>
+    <scheduled-diagnosis/>
+    <patient>
+      <patient-id>296235</patient-id>
+      <first-name>Smart Set</first-name>
+      <last-name>Smith</last-name>
+      <middle-name/>
+      <date-of-birth>1900-01-01</date-of-birth>
+      <phone-number/>
+      <zip-code/>
+      <email/>
+      <age>120 yr</age>
+      <patient-number/>
+      <location>
+        <name>CMC Atrium</name>
+        <number>PR TEST</number>
+      </location>
+    </patient>
+    <in-out-status/>
+    <asa-classification>
+      <class>6</class>
+      <reason>
+      </reason>
+    </asa-classification>
+    <record-starts-at>2020-10-30T13:45:00-04:00</record-starts-at>
+    <record-stops-at/>
+    <scheduled-end-at/>
+  </case-info>
+</case>
+
+
+
+h3(#json). JSON
+
+bc(json). {"case":{"schema":"database-unnamed","custom_entries":[],"case_info":{"scheduled_at":"2020-10-30T13:46:56-04:00","synthetic_case_id":"database-unnamed-291100","case_id":"291100","status":"PREARRIVE","practice":{"name":"TEST","address1":"Phymed","address2":"110 29th Avenue North, Suite 202","city":"Nashville","state":"TN","zip":"37203","tin":"123456789","ccn":null},"scheduled_procedure":null,"emergency":"no","created_from":"mobile","updated_at":"2020-10-30T13:47:35-04:00","arrived_at":null,"intraop_at":null,"postop_at":null,"discharged_at":null,"ready_at":null,"abandoned_case_alert_sent_at":null,"most_recent_event_at":null,"most_recent_event_id":null,"preop_assessment_complete":"no","reviewed":"no","has_errors":"no","has_changes":"no","cancelled_at":null,"abandoned_at":null,"is_complete":"no","practice_template_id":null,"current_meds_reconciled_at":null,"current_allergies_reconciled_at":null,"problems_reconciled_at":null,"assistor":"\n    ","location":{"name":"CMC Atrium","number":"PR TEST"},"case_number":null,"height":null,"weight":null,"bmi":null,"billing_account_number":null,"sex":null,"no_current_allergies":null,"no_current_meds":null,"age_when_scheduled":"120.83","billing_codes":[],"assignments":[],"scheduled_diagnosis":null,"patient":{"patient_id":"296235","first_name":"Smart Set","last_name":"Smith","middle_name":null,"date_of_birth":"1900-01-01","phone_number":null,"zip_code":null,"email":null,"age":"120 yr","patient_number":null,"location":{"name":"CMC Atrium","number":"PR TEST"}},"in_out_status":null,"asa_classification":{"class":"6","reason":"\n      "},"record_starts_at":"2020-10-30T13:45:00-04:00","record_stops_at":null,"scheduled_end_at":null}}}
+
