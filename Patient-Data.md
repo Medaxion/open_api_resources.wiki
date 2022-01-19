@@ -1,7 +1,8 @@
 ## URL
 
 > POST https://X:authorization_token@your_site.medaxion.com/open_api/v1/patient_data
-> We suggest utiltizing the 'Content-Type' 'application/xml' header.
+
+We suggest utiltizing the 'Content-Type' 'application/xml' header.
 
 ## Parameters
 
