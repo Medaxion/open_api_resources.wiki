@@ -9,7 +9,7 @@ an alphanumeric string enclosed in double quotes (").
 
 String in the format of "yyyymmdd" (year, month, day).
 
-### Section Item
+### CCDA Section Names
 Items that can be requested in regards to the patient.
 
 - sex
