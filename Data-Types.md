@@ -1,4 +1,4 @@
-Data retrieved via the API is currently available in CCDA, partial CCDA Document Section, and custom XML/JSON formats.  
+Data retrieved via the CCDA OpenAPI is currently available in CCDA and partial CCDA Document Sections.
 
 The following data types will be used throughout the API:
 ### String
