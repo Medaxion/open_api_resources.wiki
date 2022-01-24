@@ -1,9 +1,8 @@
 - [Getting Started](Getting-Started)
 - [Use of Access Tokens](Authorization-Token)
-- General Guidance
-  - [Data Types](Data-Types)
-  - [Helpful Resources](Helpful-Resources)
+- [Helpful Resources](Helpful-Resources)
 - CCDA API Endpoints
+  - [CCDA Data Types](CCDA-Data-Types)
   - [Patient Token](Patient-Token)
   - [Patient Data](Patient-Data)
 - Case Manipulation Endpoints
