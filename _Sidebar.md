@@ -10,3 +10,5 @@
   - [Create endpoints](Create-Endpoints)
   - [Update endpoints](Update-Endpoints)
   - [Delete endpoints](Delete-Endpoints)
+- Export Format
+  -[Electronic Health Information Export Format](Electronic Health Information Export Format)
