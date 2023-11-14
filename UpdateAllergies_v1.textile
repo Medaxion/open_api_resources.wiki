@@ -38,7 +38,7 @@ bc.. <case>
       <reaction>271807003</reaction>
       <allergy-type>419199007</allergy-type>
       <severity>255604002</severity>
-      <status>5561003</status>
+      <status>55561003</status>
     </allergy>
   </allergies>
 </case>
