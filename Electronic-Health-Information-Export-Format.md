@@ -1,4 +1,4 @@
-The following information is the XML Schema for the Medaxion CaseXML Export for EHI.  The data can be converted to JSON using an XML to JSON converter if the EHI recipient desires to consume the data as JSON.
+The following information is the XML Schema for the Medaxion CaseXML Export for EHI.  The data can be converted to JSON using an XML to JSON converter if the EHI recipient desires to consume the data as JSON. 
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
