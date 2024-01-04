@@ -28,7 +28,7 @@ h2(#parameters). Parameters for UpdateAllergies
 h3. Sample XML
 
 bc.. <case>
-  <target-allergy-comment-sysid>unmatched-inbound-allergy-item</target-allergy-comment-sysid>
+  <target-allergy-comment-sysid>unmatched_med_hx_allergies</target-allergy-comment-sysid>
   <authoritative>false</authoritative>
   <source>channel name</source>
   <allergies type="array">
