@@ -28,7 +28,7 @@ h2(#parameters). Parameters for UpdateMedications
 h3. Sample XML
 
 bc.. <case>
-  <target-medication-comment-sysid>unmatched-inbound-medication-item</target-medication-comment-sysid>
+  <target-medication-comment-sysid>unmatched_med_hx_meds</target-medication-comment-sysid>
   <source>channel name</source>
   <medications type="array">
     <medication>
