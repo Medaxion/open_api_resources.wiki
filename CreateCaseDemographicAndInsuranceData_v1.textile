@@ -30,7 +30,7 @@ h5. Status Codes / Messages
 h3. Sample JSON Payload
 
 <pre>
-{ "case": { 
+{ 
   "demographic_and_insurance_data": [
     {
       "key": "foo",
@@ -45,13 +45,12 @@ h3. Sample JSON Payload
       "no_touch": false
     }
   ]
-} }
+}
 </pre>
 
 h3. Sample XML Payload
 
 <pre>
-<case>
 <demographic-and-insurance-data type="array">
   <demographic-and-insurance-datum>
     <key>foo</key>
@@ -66,5 +65,4 @@ h3. Sample XML Payload
     <no-touch type="boolean">false</no-touch>
   </demographic-and-insurance-datum>
 </demographic-and-insurance-data>
-</case>
 </pre>
