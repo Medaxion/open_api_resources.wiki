@@ -1,11 +1,7 @@
 - [Getting Started](Getting-Started)
 - [Use of Access Tokens](Authorization-Token)
 - [Helpful Resources](Helpful-Resources)
-- CCDA API Endpoints
-  - [Data Types](Data-Types)
-  - [Patient Token](Patient-Token)
-  - [Patient Data](Patient-Data)
-- Case Manipulation Endpoints
+- Pulse Platform (direct) Endpoints
   - [Find Case](FindCase_v1)
   - [Create endpoints](Create-Endpoints)
   - [Update endpoints](Update-Endpoints)
