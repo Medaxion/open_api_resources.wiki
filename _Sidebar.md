@@ -7,4 +7,4 @@
   - [Update endpoints](Update-Endpoints)
   - [Delete endpoints](Delete-Endpoints)
 - Export Format
-  - [EHI Export Format](Electronic-Health-Information-Export-Format)
+  - [(Certified) EHI Export Format](Electronic-Health-Information-Export-Format)
