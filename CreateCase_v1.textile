@@ -32,6 +32,8 @@ bc.. <case>
  <location-id>232</location-id>
  <location-tag>Atrium</location-tag>
  <source>channel name</source>
+ <emergency>true</emergency>
+ <created-from>api</created-from>
  <status>unconfirmed</status>
  <number>21120</number>
  <patient-number>15041</patient-number>
@@ -49,6 +51,7 @@ bc.. <case>
  <surgeon-first-name>Lanny</surgeon-first-name>
  <surgeon-last-name>Cutright</surgeon-last-name>
  <surgeon-npi>546362</surgeon-npi> 
+ <skip-ad-hoc-surgeon-creation type="boolean">true</skip-ad-hoc-surgeon-creation>
  <provider-first-name>Ted</provider-first-name>
  <provider-last-name>Slicer</provider-last-name>
  <provider-npi>789624</provider-npi>
@@ -65,18 +68,29 @@ bc.. <case>
  <email>SR@comcast.net</email>
  <phone>(303) 699-6681</phone>
  <postop-room>PO1</postop-room>
-  <ops-data type="array">
-      <ops-data-datum hidden="true">
+ <ops-data type="array">
+      <ops-datum hidden="true">
           <key>Recurring Case</key>
           <value>RCR</value>
-     </ops-data-datum>
-     <ops-data-datum hidden="true">
+     </ops-datum>
+     <ops-datum hidden="true">
            <key>qgenda_id</key>
             <value>1994234</value>
-     </ops-data-datum>
+     </ops-datum>
  </ops-data>
+ <billing-data type="array">
+      <billing-datum hidden="true">
+          <key>Recurring Case</key>
+          <value>RCR</value>
+     </billing-datum>
+     <billing-datum hidden="true">
+           <key>qgenda_id</key>
+            <value>1994234</value>
+     </billing-datum>
+ </billing-data>
  <no-current-allergies></no-current-allergies>
  <no-current-meds></no-current-meds>
+ <print-needed>true</print-needed>
 </case>
 
 h3. Sample JSON
@@ -86,6 +100,7 @@ h3. Sample JSON
   "location_id": "232",
   "location_tag": "Atrium",
   "source": "channel name",
+  "created_from": "api",
   "status": "unconfirmed",
   "number": "21120",
   "patient_number": "15041",
@@ -103,6 +118,7 @@ h3. Sample JSON
   "surgeon_first_name": "Lanny",
   "surgeon_last_name": "Cutright",
   "surgeon_npi": "546362", 
+  "skip_ad_hoc_surgeon_creation": true,
   "provider_first_name": "Ted",
   "provider_last_name": "Slicer",
   "provider_npi": "789624",
@@ -123,8 +139,13 @@ h3. Sample JSON
     { "hidden": "true", "key": "Recurring Case", "value": "RCR" },
     { "hidden": "true", "key": "qgenda_id", "value": "1994234" }
   ],
+    "billing_data": [
+    { "hidden": "true", "key": "Recurring Case", "value": "RCR" },
+    { "hidden": "true", "key": "qgenda_id", "value": "1994234" }
+  ],
   "no_current_allergies": "true",
-  "no_current_meds": "true"
+  "no_current_meds": "true",
+  "print_needed": "true"
 }}
 </pre>
 
@@ -133,7 +154,7 @@ h3. Element Specifics:
 h4. Location ID (Required):
 
 The location-id is required to be able to identify which location the case should be created for.
-If the @location-id@ is missing/blank or does not align to an id for any location. the entire message will be rejected (422).
+If the @location-id@ is missing/blank or does not align to an id for any location the entire message will be rejected (422).
 
 h4. Location-Tag (Required, only if Location tags present on location):
 
@@ -152,13 +173,13 @@ The only valid value for this element, on a created, is @<status>unconfirmed</st
 
 h4. Start-time (Preferred): 
 
-Any valid datetime is acceptable (see datetime formatting below). 
+Any valid datetime is acceptable. See "formatting instructions.":https://github.com/Medaxion/medaxion_site/wiki/Universal-API-Incoming-Date-&-DateTime-Formatting
 
 Cases sent with empty, or altogether nonexistent @<start-time>@s will POST to the schedule, however will have a @status@ of @unconfirmed@ (see *Status*) and a time of 00:00 today. If the format is invalid the case will be rejected (422) and return a message, "Invalid date".
 
 h4. Stop-time (Optional): 
 
-Any valid datetime that is after start-time (see datetime formatting below). 
+Any valid datetime that is after start-time. See "formatting instructions.":https://github.com/Medaxion/medaxion_site/wiki/Universal-API-Incoming-Date-&-DateTime-Formatting
 
 Cases sent with empty, or altogether nonexistent @<stop-time>@s will POST to the schedule, without the value. If a stop-time that is at or before the start-time the case will be rejected (422) and return a message, "Scheduled end at can't occur before scheduled start time". If the format is invalid the case will be rejected (422) and return a message, "Invalid date".
 
@@ -167,8 +188,26 @@ h4. Number (Optional):
 @<number>@ should contain the case-number
 
 Format:
-* Only alphanumeric values
-* Character length limit is 255 characters
+* Character length limit is 255 characters.
+* Alpha/Numeric characters allowed.
+* Special characters are allowed.
+
+NOTE: 
+For the XML call the special characters " ' < > & will need to be confirmed within @<number>@ as follows:
+
+" as @&quot;@
+' as @&apos;@
+< as @&lt;@
+> as @&gt;@
+& as @&amp;@
+
+For the JSON call the special characters " $ @ \  will need to be confirmed within @"number"@ as follows:
+
+" as \"
+$ as \$
+@ as \@
+\ as \\
+
 
 h4. Patient Number (Optional):
 
@@ -283,6 +322,8 @@ h4. Surgeon (Optional):
 
 The surgeon-npi OR surgeon-last-name and surgeon-first-name is used to be able to identify the surgeon to add to the case. Matching is performed on the NPI OR surgeon's first and last names and is privileged for the location-id. Logic should check NPI first and if no match, use last-name and first-name. If no match, it adds the Surgeon as an ad_hoc surgeon to the surgeons table or finds an existing ad-hoc surgeon before assigning to the case. If it needs to create an ad hoc surgeon, but the surgeon is invalid, the case will still be created without a surgeon, and a warning will return with the 201 status.
 
+When the skip-ad-hoc-surgeon-creation flag is sent with a value of boolean true, creation of an ad hoc surgeon (when applicable) will be skipped and a message to that effect included in the response warning. When this flag left out of the request, it is treated as false, and an ad hoc surgeon may be created.
+
 h4. Provider (Optional):
 
 The provider-npi OR provider-last-name and provider-first-name is used to be able to identify the user to add as the assigned provider to the case. Matching is performed on the NPI OR provider's first and last names and is privileged for the location-id. Logic should check NPI first and if no match, use last-name and first-name.
@@ -302,6 +343,10 @@ If this element is not present or has no value the default is false. Possible va
 h4. No current allergies (Optional):
 
 If this element is not present or has no value the default is false. Possible values are false and true. A value of true will set the matching field on the cases table.
+
+h4. Created From (Optional):
+
+Valid values include (blank), api, and api_quick_entry
 
 h4. Date and Datetime formatting:
 
