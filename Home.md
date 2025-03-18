@@ -1,10 +1,10 @@
-Welcome to the Public Documentation page of the Medaxion Open API.
+Welcome to the Medaxion Open API Public Documentation.
 
-For more information about Medaxion Pulse, please visit our main [website](http://medaxion.com).
+This documentation outlines the Medaxion Pulse Platform API's and Utility Endpoints patient data manipulation and retreival capabilities. The API is designed primarily for authorized development partners at healthcare facilities and offers secure, programmatic access to patient data. Additionally, it provides patients with an invitational method to View, Download, or securely Transmit their electronic health history stored within the Medaxion Pulse Platform.
 
-This documentation describes the availability of a patient data retrieval API for authorized development partners and patients of the Medaxion Pulse Platform. This API is primarily for programmatic access by care facilities, but also provides an invitational mechanism for patients to View, Download, or securely Transmit their electronic health history as stored within the Platform. If you would like a single patient record invitation, for yourself or as an Authorized Proxy, please contact your anesthesiology professional directly.
+For further details about Medaxion Pulse, please visit our [main website](https://medaxion.com).
 
-If you would like to receive a developer token or a patient data retrieval invitation, please contact your Medaxion account representative by emailing support@medaxion.com. 
+To request a developer token or to obtain a patient data retrieval invitation for personal use or as an Authorized Proxy, please contact your anesthesiology provider directly or email your Medaxion account representative at [support@medaxion.com](mailto:support@medaxion.com).
 
+Authorized development partners may directly use the certified Medaxion Pulse Platform REST API endpoints subject to the [Terms of Use](Terms-of-Use). Alternatively, Medaxion offers access to additional utility endpoints—Subject Matching Service (SMS) and Proxy API (PAPI)—facilitating orchestration and providing simplified proxy calls to the Platform endpoints on your behalf.
 
-Please note that Medaxion has API endpoints available that ease interaction with our core products. Authorized development partners are invited to use the certified Medaxion Pulse Platform API REST endpoints directly, or to request access to Medaxions utility endpoints (SMS and PAPI), which will provide orchestration easement and proxy calls to the Platform endpoints on your behalf.

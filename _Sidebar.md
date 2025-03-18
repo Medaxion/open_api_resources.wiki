@@ -1,10 +1,14 @@
 - [Getting Started](Getting-Started)
 - [Use of Access Tokens](Authorization-Token)
-- [Helpful Resources](Helpful-Resources)
 - Pulse Platform (direct) Endpoints
   - [Find Case](FindCase_v1)
-  - [Create endpoints](Create-Endpoints)
-  - [Update endpoints](Update-Endpoints)
-  - [Delete endpoints](Delete-Endpoints)
+  - [Get Case](GetCase_v1)
+  - [Create Case](CreateCase_v1)
+  - [Update Case](UpdateCase_v1)
+  - [Create/Update Key-Value Data (Ops/Billing/Demographic data)](CreateKeyValueData_v1)
+  - [Billing Imports (Deprecated)](BillingImports_v1)
+- Utility Endpoints
+	- [Pulse API Wrapper Easement Endpoint](PAPI%20(Pulse%20API%20Wrapper).md)
+	- [Subject Matching Service Easement Endpoint](SMS)
 - Export Format
   - [(Certified) EHI Export Format](Electronic-Health-Information-Export-Format)

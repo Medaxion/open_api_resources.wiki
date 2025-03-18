@@ -1,4 +1,6 @@
-Access to the Pulse API endopints and also the SMS and PAPI utility endpoints is limited to verified development partners for security reasons.  This access can only be granted by contacting Medaxion directly.
+For security reasons, access to the Pulse OpenAPI and SMS and PAPI utility endpoints is limited to verified development partners. This access can only be granted by contacting Medaxion directly.
+
+Authorization tokens are HTTP Basic-Auth non-expiring tokens.  It is the responsibility of the partner organization to maintain token regeneration on a schedule determined by the organization.  Medaxion recommends a maximum 1-year lifecycle for tokens.
 
 ## Contact Information
 Email: support@medaxion.com

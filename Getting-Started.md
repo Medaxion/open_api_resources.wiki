@@ -1,11 +1,11 @@
-The Medaxion Open Application Programming Interface (Open API) is available as a set of Restful Web Services to facilitate maximum compatibility with the widest range of partners and platforms. The API employs authentication to ensure that verified development partners are able to use the API in a secure environment and maintain patient privacy.
+The Medaxion Open Application Programming Interface (Open API) provides a comprehensive suite of RESTful Web Services, ensuring compatibility across diverse partners and platforms. The API leverages secure authentication methods, allowing verified development partners to access patient data while preserving patient privacy safely.
 
-For more information about the Medaxion Pulse Platform, please visit our website at http://medaxion.com.
+For additional information about the Medaxion Pulse Platform, please visit our [website](https://medaxion.com).
 
-Given that the Medaxion Pulse Platform is not certified to ONC criteria (b)(1) or (g)(10), Medaxion does not support SMART on FHIR or CCDA as methods of retrieval or transmission, however, we are compliant with USCDI data standards and vocuabularies using our custom REST endpoints (directly to the Medaxion Pulse Platform) or our utility endpoints (SMS, PAPI) as documented in these pages.
+Please note that while the Medaxion Pulse Platform is not certified to ONC criteria (b)(1) or (g)(10) and therefore does not support SMART on FHIR or CCDA transmission methods, it is compliant with USCDI data standards and vocabularies. Data access and transmission are facilitated via our custom REST endpoints directly through the Medaxion Pulse Platform or our utility endpoints (SMS, PAPI), as detailed within this documentation.
 
-## Audience
+## Intended Audience
 
-This document is designed for users that have knowledge of XML, JSON, and Restful Web Services and have received an authorization token as a result of becoming an verified development partner.
+This documentation is intended for technical users with experience with XML, JSON, and RESTful Web Services who have obtained an authorization token by becoming verified development partners.
 
-More information on these listed technologies can be found at our [Helpful Resources](Helpful-Resources) page.
+
