@@ -1,4 +1,4 @@
-# Get Case Export Endpoint (`GetCase`)
+# Get Case Export Endpoint
 
 The **Get Case Export** endpoint retrieves detailed, configurable case data using a specified case ID. The response can include various sections and content based on provided flags and optional parameters.
 
