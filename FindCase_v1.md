@@ -1,4 +1,4 @@
-# Find Case Endpoint (`FindCase_v1`)
+# Find Case Endpoint
 
 The **Find Case** function of the `case_queries` endpoint retrieves cases based on specified matching criteria. At least one primary identifying parameter must be provided.
 
