@@ -20,17 +20,16 @@ POST => X:{schedule_token}@{base_url}/open_api/v1/case_exports.(xml|json)
 ### Flags for Additional Content
 
 When each flag is set, the corresponding content will be provided, otherwise it will be omitted.
-
-| Flag                                 | Default | Description                                                                                                                                                                      |
-|--------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `include-privileged`                 | false   | Includes privileged case/history items.                                                                                                                                          |
-| `include-images`                     | false   | Includes images and anesthesia records (if generated).                                                                                                                           |
-| `include-past-records`               | false   | Includes all printed cases associated with a 'full' print document.                                                                                                              |
-| `generate-pdfs`                      | false   | Generates Anesthesia/Encounter PDFs if not already generated. Requires `include-images=true`.                                                                                    |
-| `include-separate-page-sections`     | false   | Includes individual PDFs for each section marked for separate page printing.                                                                                                     |
-| `include-billing-forms`              | false   | Includes base64 encoded executable forms attached to billing sheets. Requires `include-images=true`.                                                                             |
-| `regenerate-pdfs`                    | false   | Regenerates Anesthesia Records PDFs. Requires `include-images=true`. Regenerates only if `cases.print_needed` is TRUE, otherwise retrieves latest.                              |
-| `include-executable-forms-sysids`    | blank   | Includes specified executable forms by sysid. Use 'all' or 'latest' for each sysid. Requires `include-images=true`.                                                               |
+| Flag                          | Default | Description                                                                                                                                                       |
+|-------------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `include-privileged`          | false   | Include privileged case/hx items.                                                                                                                                 |
+| `include-images`              | false   | Include images and anesthesia record if generated.                                                                                                                |
+| `include-past-records`        | false   | Include all printed cases associated with a 'full' print document.                                                                                                |
+| `generate-pdfs`               | false   | Generate Anesthesia/Encounter Records if not generated yet. Requires `include-images=true`.                                                                       |
+| `include-separate-page-sections` | false | Include individual PDFs for each section flagged to be printed on a separate page.                                                                                |
+| `include-billing-forms`       | false   | Include base64 encoded executable forms attached to billing sheets. Requires `include-images=true`.                                                               |
+| `regenerate-pdfs`             | false   | Regenerate Anesthesia Records PDFs. Requires `include-images=true`. Regenerates only if `cases.print_needed` is TRUE; otherwise, retrieves latest printed case.   |
+| `include-executable-forms-sysids` | blank | Include specific executable forms by sysid. Specify 'all' or 'latest' for each sysid. Requires `include-images=true`.                                            |
 
 ### Base and Optional Sections
 
