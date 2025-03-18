@@ -8,7 +8,7 @@
   - [Create/Update Key-Value Data (Ops/Billing/Demographic data)](CreateKeyValueData_v1)
   - [Billing Imports (Deprecated)](BillingImports_v1)
 - Utility Endpoints
-	- [Pulse API Wrapper Easement Endpoint](PAPI%20(Pulse%20API%20Wrapper).md)
+	- [Pulse API Wrapper Easement Endpoint](PAPI.md)
 	- [Subject Matching Service Easement Endpoint](SMS)
 - Export Format
   - [(Certified) EHI Export Format](Electronic-Health-Information-Export-Format)
