@@ -19,7 +19,7 @@ POST => X:{schedule_token}@{base_url}/open_api/v1/case_queries.(xml|json)
 
 **At least one of the following must be included:**
 
-- Ops Data
+- Ops Data (requires case_identifier="true" for case matching)
 - Patient Name & DOB
 - Case Number
 - Patient Number
