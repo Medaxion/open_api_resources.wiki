@@ -1,4 +1,4 @@
-# Update Case Endpoint (`UpdateCase_v1`)
+# Update Case Endpoint
 
 The **Update Case** endpoint updates existing cases by accepting new values for specific case elements. Updates are additive, and explicitly provided blank values (empty XML elements or JSON empty strings/null) replace existing values, provided they satisfy the model's validation constraints.
 
