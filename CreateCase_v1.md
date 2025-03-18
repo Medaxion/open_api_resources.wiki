@@ -1,4 +1,4 @@
-# Create Case Endpoint (`CreateCase_v1`)
+# Create Case Endpoint 
 
 The **Create Case** endpoint explicitly and authoritatively creates new cases. The caller must first ensure the case does not already exist, or duplicate cases will result.
 
