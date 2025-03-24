@@ -28,7 +28,7 @@ The Subject Matching Service (SMS) wraps the Pulse Open API Find Case endpoint, 
   "pulse_location_ids": [1, 2, 3],
   "normalizations": ["remove_diacriticals", "to_upper"],
   "singleton_match": true,
-  "matching_rules": ["FINDOS", "MRNDOS", "MRNFirstLastDOS"],
+  "matching_rules": ["reduce_on_first_last", "reduce_on_mrn"],
   "case_json": { 
     ... 
   }
@@ -60,20 +60,34 @@ Normalizations temporarily modify inbound data to enhance matching accuracy. The
 
 Matching rules evaluate provided data against existing cases to find matches.
 
-| Matching Rule Keyword        | Matching Criteria |
-|------------------------------|-------------------|
-| `FINDOS`                     | First initial, Last Name, Date of Surgery |
-| `MRNDOS`                     | Patient MRN, Date of Surgery |
-| `MRNFirstLastDOS`            | MRN, First Name, Last Name, Date of Surgery |
-| `FINOnly`                    | Financial Identifier (FIN) only |
-| `DOBFirstLastDOS`            | DOB, First Name, Last Name, Date of Surgery |
-| `MRNOnly`                    | MRN only |
-| `NameOnly`                   | First Name, Last Name |
-| `LastNameDOB`                | Last Name, Date of Birth |
-| `MRNLastNameDOB`             | MRN, Last Name, DOB |
-| `LocationTagDOS`             | Location Tag, Date of Surgery |
-| `PatientNumber`              | Patient Number |
-| `DOSRoom`                    | Date of Surgery, Room |
+| Matching Rule Keyword | Description |
+|-----------------------|-------------|
+| `reduce_on_first_last` | First and Last names |
+| `reduce_on_fin` | FIN |
+| `reduce_on_first_last_dob` | First Name, Last Name, DOB |
+| `reduce_on_first_last_dob_dos_scheduled` | First Name, Last Name, DOB, Scheduled DOS |
+| `reduce_on_mrn` | MRN |
+| `reduce_on_mrn_dos_scheduled` | MRN, Scheduled DOS |
+| `reduce_on_ops_data_aux_uid` | Ops Data Aux UID |
+| `reduce_on_ops_data_case_uid` | Ops Data Case UID |
+| `reduce_on_fin_dos_intraop` | FIN, IntraOp DOS |
+| `reduce_on_fin_dos_postop` | FIN, PostOp DOS |
+| `reduce_on_fin_dos_scheduled` | FIN, Scheduled DOS |
+| `reduce_on_first_last_dob_dos_intraop` | First Name, Last Name, DOB, IntraOp DOS |
+| `reduce_on_first_last_dob_dos_post_op` | First Name, Last Name, DOB, PostOp DOS |
+| `reduce_on_first_last_dos_intraop` | First Name, Last Name, IntraOp DOS |
+| `reduce_on_first_last_dos_postop` | First Name, Last Name, PostOp DOS |
+| `reduce_on_first_last_dos_scheduled` | First Name, Last Name, Scheduled DOS |
+| `reduce_on_mrn_dos_intraop` | MRN, IntraOp DOS |
+| `reduce_on_mrn_dos_postop` | MRN, PostOp DOS |
+| `reduce_on_mrn_first_last_dob_dos_intraop_gender` | MRN, First Name, Last Name, DOB, IntraOp DOS, Gender |
+| `reduce_on_mrn_first_last_dos_intraop_gender` | MRN, First Name, Last Name, IntraOp DOS, Gender, FIN |
+| `reduce_on_mrn_first_last_gender_fin_dob` | MRN, First Name, Last Name, Gender, FIN, DOB |
+| `reduce_on_mrn_first_last_fin_dob_dos_intraop` | MRN, First Name, Last Name, FIN, DOB, IntraOp DOS |
+| `reduce_on_fin_first3_last3_dob_dos_intraop_gender` | FIN, first 3 letters of First Name, first 3 letters of Last Name, DOB, IntraOp DOS, Gender |
+| `reduce_on_first_last_dob_dos_intraop_gender` | First Name, Last Name, DOB, IntraOp DOS, Gender |
+
+---
 
 ## Response Format
 
@@ -89,67 +103,13 @@ Matching rules evaluate provided data against existing cases to find matches.
 
 ### Response Body
 
-| Field                       | Description |
-|-----------------------------|-------------|
-| `error`                     | Error message, if applicable. |
-| `matching_synthetic_case_ids` | Array of matching case IDs. |
-| `normalizations`            | Normalizations applied. |
-| `match_report`              | Detailed results for each rule. |
-
-### Example Response
-
-```json
-{
-  "error": "",
-  "matching_synthetic_case_ids": ["prod-amg-1345"],
-  "normalizations": ["remove_repeated_chars"],
-  "match_report": [
-    {
-      "matching_rule": "intraop_dos_and_mrn",
-      "is_success": true,
-      "matching_synthetic_case_ids": ["prod-amg-1345"],
-      "candidate_results": [
-        {
-          "synthetic_case_id": "prod-amg-1345",
-          "is_match": false,
-          "comparisons": [
-            {
-              "name": "intraop_dos",
-              "inbound": {
-                "path": "start_time",
-                "raw": "2020-01-01",
-                "normalized": "2020-01-01"
-              },
-              "candidate": {
-                "path": "intraop-at",
-                "raw": "2020-01-01",
-                "normalized": "2020-01-01"
-              },
-              "is_match": true
-            },
-            {
-              "name": "mrn",
-              "inbound": {
-                "path": "patient_number",
-                "raw": "1234",
-                "normalized": "1234"
-              },
-              "candidate": {
-                "path": "patient.patient-number",
-                "raw": "12355",
-                "normalized": "1235"
-              },
-              "is_match": false
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+| Field | Description |
+|-------|-------------|
+| `error` | Error message, if applicable. |
+| `matching_synthetic_case_ids` | Matching case IDs. |
+| `normalizations` | Normalizations applied. |
+| `match_report` | Detailed results for each rule. |
 
 ## Matching Logic
 
-Matching rules are applied sequentially to candidates returned from the initial Pulse Open API Find Case query. Matching rules stop evaluation after the first successful match if `singleton_match` is `true`; otherwise, evaluation continues. If no successful match is found, SMS returns `404 Not Found`.
-
+Matching rules are applied sequentially to candidates returned from the initial Pulse Open API Find Case query. Matching stops after the first successful match if `singleton_match` is `true`; otherwise, evaluation continues. SMS returns `404 Not Found` if no successful match is found.
