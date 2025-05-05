@@ -73,29 +73,7 @@ curl -X POST \
 
 ---
 
-## XML Request Structure
 
-```xml
-<query>
-	<status>POSTOP</status>
-	<location_id>42</location_id>
-	<postop-at>
-		<begin type='datetime'>201902241930</begin>
-		<end type='datetime'>202003241930</end>
-	</postop-at> #(and/or any other *_at column on the cases table)
-	<ops-data type='aray'>
-		<ops-data-datum hidden="true" case_identifier="true">
-			<key>lorem</key>
-			<value>ipsum</value>
-		</ops-data-datum>
-	</ops-data>
-	<patient-first-name>Timothy</patient-first-name>
-	<patient-last-name>Lombart</patient-last-name>
-	<patient-dob type="date">20120102</patient-dob>
-	<patient-number>M12</patient-number>
-	<case-number>ABC456</case-number>
-</query>
-```
 
 ## JSON Request Structure
 
@@ -127,6 +105,33 @@ curl -X POST \
     }
 }
 ```
+
+## XML Request Structure
+
+```xml
+<query>
+	<status>POSTOP</status>
+	<location_id>42</location_id>
+	<postop-at>
+		<begin type='datetime'>201902241930</begin>
+		<end type='datetime'>202003241930</end>
+	</postop-at> #(and/or any other *_at column on the cases table)
+	<ops-data type='aray'>
+		<ops-data-datum hidden="true" case_identifier="true">
+			<key>lorem</key>
+			<value>ipsum</value>
+		</ops-data-datum>
+	</ops-data>
+	<patient-first-name>Timothy</patient-first-name>
+	<patient-last-name>Lombart</patient-last-name>
+	<patient-dob type="date">20120102</patient-dob>
+	<patient-number>M12</patient-number>
+	<case-number>ABC456</case-number>
+</query>
+```
+
+---
+
 ### HTTP Status Codes
 
 |Status Code|Description|
