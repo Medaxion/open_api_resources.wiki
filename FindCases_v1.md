@@ -173,7 +173,7 @@ curl -X POST \
 
 ---
 
-### JSON Request Structure
+### JSON Response
 
 ```json
 {
@@ -218,7 +218,7 @@ curl -X POST \
 
 ---
 
-### XML Request Structure
+### XML Response
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
