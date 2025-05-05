@@ -143,7 +143,7 @@ curl -X POST \
 
 ## Response Format
 
-### JSON Reponse
+### JSON Response
 
 ```json
 {
