@@ -1,6 +1,10 @@
 # Find Case Endpoint
 
-The **Find Case** function of the `case_queries` endpoint retrieves cases based on specified matching criteria. At least one primary identifying parameter must be provided.
+The **Find Case** function of the `case_queries` endpoint retrieves one to many cases based on specific _patient-oriented_ criteria. At least one primary identifying parameter (such as patient name & DOB, case number, or patient number) must be included.
+
+This endpoint is optimized for retrieving one or more cases belonging to a specific patient, based on identifying attributes.
+
+In contrast, the **[Find Cases](https://github.com/Medaxion/open_api_resources/wiki/FindCase_v1/FindCases_v1)** endpoint performs a paginated, non-patient-specific search and is designed to locate and return the state of many cases across multiple patients using broader filters such as status, location, date ranges, and other general case attributes.
 
 ---
 
