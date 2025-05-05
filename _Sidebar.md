@@ -2,7 +2,7 @@
 - [Use of Access Tokens](Authorization-Token)
 - Pulse Platform (direct) Endpoints
   - [Find Case](FindCase_v1)
-  - [Find Cases]
+  - [Find Cases](FindCases_v1)
   - [Get Case](GetCase_v1)
   - [Create Case](CreateCase_v1)
   - [Update Case](UpdateCase_v1)
