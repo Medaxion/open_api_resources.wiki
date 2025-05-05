@@ -1,23 +1,50 @@
-Find cases based on the following parameters:
+# Find Cases Endpoint
 
-* practice_ids (optional): The unique identifier of the practice(s) for which cases are to be retrieved.
-* location_ids (optional): The unique identifier of the location(s) for which cases are to be retrieved.
-* date_range begin (required): A datetime specifying the earlier time for cases to be retrieved.
-* date_range end (optional): A datetime specifying the latest time for cases to be retrieved.
-* date_target (optional): The Case's datetime element for scoping. Single paramater only. Allowed values are scheduled_at, intraop_at, cancelled_at, abandoned_at, or postop_at. When not included, the endpoint will assume scheduled_at as the default target scoping value
-* status (optional): Filter cases by status. Multiple status parameters can be included. Allowed values are Unconfirmed, Prearrive, Preop, Intraop, Postop, Abandoned, or Cancelled. When not included, the endpoint will return cases with 'any' Status, except for Unconfirmed. Unconfirmed cases will only be returned if specifically requested.
-* ops_data (optional): Filter cases by ops-data key-value pair, when case-identifier = true. Cases matching any of supplied datum will be returned.
-* limit (required): Maximum number of cases to return. This cannot be greater than the Open API Find Cases Limit Max, currently set to 1000.
-* offset(optional): The number of cases to be skipped in the response. When not supplied, it defaults to 0.
+The **Find Cases** function of the `paginated_case_queries` endpoint retrieves one to many cases across multiple patients based on general case attributes. This endpoint performs a paginated search using broad, non-patient-specific filters such as status, location, date ranges, and operational metadata.
 
-XML and JSON are supported. When both practice IDs and location IDs are supplied, cases matching the practices OR the locations are returned, that is, they are additive.
+This endpoint is optimized for retrieving the state of many cases in bulk, based on flexible and extensible filtering.
 
-## URL
+In contrast, the **[Find Case](https://github.com/Medaxion/open_api_resources/wiki/FindCase_v1)** endpoint is designed for use cases where the query is focused on one specific patient, using identifying information like name, DOB, or case number.
 
-> POST https://X:authorization_token@your_site.medaxion.com/open_api/v1/paginated_case_queries.(xml|json)
+---
 
-Include the 'Content-Type' header in your request with 'application/xml' or 'application/json' as appropriate.
-Include one of the following request structures in the body of your request.
+## HTTP Request
+
+- **Method:** `POST`
+- **Content-Type:** `application/json` or `application/xml`
+
+### URL Format
+
+```http
+POST => X:{authorization_token}@{base_url}/open_api/v1/paginated_case_queries.(xml|json)
+```
+
+---
+
+## Request Parameters
+
+### Required and Optional Query Parameters
+
+**Required:**
+
+- `date_range.begin`
+- `limit`
+
+**Optional parameters:**
+
+- `date_range.end`
+- `date_target` (defaults to `scheduled_at`)
+- `practice_ids`
+- `location_ids`
+- `status` (one or more allowed values)
+- `ops_data` (requires `case_identifier="true"` on each datum)
+- `offset` (defaults to `0`)
+
+If both `practice_ids` and `location_ids` are included, cases matching **either** will be returned (additive logic).
+
+Unconfirmed cases are excluded by default unless explicitly included in the `status` array.
+
+---
 
 ## XML Request Structure
 
@@ -41,7 +68,7 @@ Include one of the following request structures in the body of your request.
     <begin type="dateTime">2024-04-18T17:53:25-04:00</begin>
     <end type="dateTime">2025-04-18T17:53:25-04:00</end>
   </date-range>
-  <ops-data type='array'>
+  <ops-data type="array">
     <ops-data-datum case_identifier="true">
       <key>lorem</key>
       <value>ipsum</value>
@@ -56,6 +83,8 @@ Include one of the following request structures in the body of your request.
 </paginated-case-query>
 ```
 
+---
+
 ## JSON Request Structure
 
 ```json
@@ -66,14 +95,8 @@ Include one of the following request structures in the body of your request.
       "INTRAOP",
       "UNCONFIRMED"
     ],
-    "practice_ids": [
-      4
-    ],
-    "location_ids": [
-      324,
-      325,
-      328
-    ],
+    "practice_ids": [4],
+    "location_ids": [324, 325, 328],
     "date_target": "scheduled_at",
     "date_range": {
       "begin": "20240418215325",
@@ -97,215 +120,116 @@ Include one of the following request structures in the body of your request.
 }
 ```
 
-## Response Codes
+---
 
-- 201 - Success
-- 422 - Something is wrong with the query parameters (see errors in response body).
-- 500 - Something unexpected happened.
+### HTTP Status Codes
+
+| Status Code | Description |
+|-------------|-------------|
+| `201`       | Cases retrieved successfully. |
+| `422`       | Invalid or malformed query parameters. |
+| `500`       | Unexpected server error. |
+
+---
 
 ## Response Format
 
 ### XML
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <cases type="array">
   <case>
     <case-id type="integer">306125</case-id>
-    <abandoned-at nil="true" />
-    <arrived-at nil="true" />
-    <billing-account-number nil="true" />
-    <cancelled-at nil="true" />
-    <case-number></case-number>
-    <custom-entries type="array">
-      <custom-entry>
-        <label>Prepay Acct</label>
-        <sysid>prepay_acct</sysid>
-        <value></value>
-      </custom-entry>
-      <custom-entry>
-        <label>Insurance Co.</label>
-        <sysid>insurance_company</sysid>
-        <value></value>
-      </custom-entry>
-    </custom-entries>
-    <discharged-at nil="true" />
-    <intraop-at nil="true" />
+    <scheduled-at type="dateTime">2024-08-30T13:00:00Z</scheduled-at>
+    <status>UNCONFIRMED</status>
+    <synthetic-case-id>database-unnamed-306125</synthetic-case-id>
+    <updated-at type="dateTime">2024-08-30T20:46:46Z</updated-at>
+    <practice>
+      <practice-id type="integer">1</practice-id>
+      <name>TEST</name>
+    </practice>
     <location>
       <location-id type="integer">324</location-id>
+      <name>Alpha</name>
       <location-tag>
         <name>Main</name>
         <number>1902</number>
         <sysid>1902</sysid>
         <syslabel>1902</syslabel>
       </location-tag>
-      <name>Alpha</name>
-      <number nil="true" />
     </location>
-    <ops-data type="array">
-      <ops-datum>
-        <hidden type="boolean">false</hidden>
-        <key>location_status</key>
-        <value>Active</value>
-      </ops-datum>
-      <ops-datum>
-        <hidden type="boolean">false</hidden>
-        <key>location_product</key>
-        <value>Pulse Chart</value>
-      </ops-datum>
-      <ops-datum>
-        <hidden type="boolean">false</hidden>
-        <key>foo</key>
-        <value>bar</value>
-      </ops-datum>
-    </ops-data>
     <patient>
-      <date-of-birth nil="true" />
-      <email></email>
+      <patient-id type="integer">311852</patient-id>
       <first-name>Test</first-name>
       <last-name>Smith</last-name>
-      <middle-name nil="true" />
-      <patient-id type="integer">311852</patient-id>
-      <patient-number></patient-number>
-      <phone-number></phone-number>
-      <zip-code></zip-code>
+      <date-of-birth nil="true" />
     </patient>
-    <postop-at nil="true" />
-    <practice>
-      <practice-id type="integer">1</practice-id>
-      <name>TEST</name>
-    </practice>
-    <provider>
-      <user-id nil="true" />
-      <first-name nil="true" />
-      <last-name nil="true" />
-      <provider-type nil="true" />
-      <provider-number nil="true" />
-      <primary-credential nil="true" />
-      <national-provider-id nil="true" />
-      <locum-tenens>no</locum-tenens>
-    </provider>
-    <ready-at nil="true" />
-    <scheduled-at type="dateTime">2024-08-30T13:00:00Z</scheduled-at>
-    <scheduled-end-at type="dateTime">2024-08-30T14:00:00Z</scheduled-end-at>
-    <scheduled-procedure></scheduled-procedure>
-    <schema>database-unnamed</schema>
-    <status>UNCONFIRMED</status>
-    <supervisor>
-      <user-id nil="true" />
-      <first-name nil="true" />
-      <last-name nil="true" />
-      <provider-type nil="true" />
-      <provider-number nil="true" />
-      <primary-credential nil="true" />
-      <national-provider-id nil="true" />
-      <locum-tenens>no</locum-tenens>
-    </supervisor>
-    <synthetic-case-id>database-unnamed-306125</synthetic-case-id>
-    <updated-at type="dateTime">2024-08-30T20:46:46Z</updated-at>
+    <ops-data type="array">
+      <ops-datum>
+        <key>foo</key>
+        <value>bar</value>
+        <hidden type="boolean">false</hidden>
+      </ops-datum>
+    </ops-data>
   </case>
-...
+  ...
 </cases>
 ```
 
+---
+
 ### JSON
+
 ```json
 {
   "cases": [
     {
       "case_id": 306125,
-      "abandoned_at": null,
-      "arrived_at": null,
-      "billing_account_number": null,
-      "cancelled_at": null,
-      "case_number": "",
-      "custom_entries": [
-        {
-          "label": "Prepay Acct",
-          "sysid": "prepay_acct",
-          "value": ""
-        },
-        {
-          "label": "Insurance Co.",
-          "sysid": "insurance_company",
-          "value": ""
-        }
-      ],
-      "discharged_at": null,
-      "intraop_at": null,
+      "scheduled_at": "2024-08-30T13:00:00Z",
+      "status": "UNCONFIRMED",
+      "synthetic_case_id": "database-unnamed-306125",
+      "updated_at": "2024-08-30T20:46:46Z",
+      "practice": {
+        "practice_id": 1,
+        "name": "TEST"
+      },
       "location": {
         "location_id": 324,
+        "name": "Alpha",
         "location_tag": {
           "name": "Main",
           "number": "1902",
           "sysid": "1902",
           "syslabel": "1902"
-        },
-        "name": "Alpha",
-        "number": null
+        }
+      },
+      "patient": {
+        "patient_id": 311852,
+        "first_name": "Test",
+        "last_name": "Smith",
+        "date_of_birth": null
       },
       "ops_data": [
         {
-          "hidden": false,
-          "key": "location_status",
-          "value": "Active"
-        },
-        {
-          "hidden": false,
-          "key": "location_product",
-          "value": "Pulse Chart"
-        },
-        {
-          "hidden": false,
           "key": "foo",
-          "value": "bar"
+          "value": "bar",
+          "hidden": false
         }
-      ],
-      "patient": {
-        "date_of_birth": null,
-        "email": "",
-        "first_name": "Test",
-        "last_name": "Smith",
-        "middle_name": null,
-        "patient_id": 311852,
-        "patient_number": "",
-        "phone_number": "",
-        "zip_code": ""
-      },
-      "postop_at": null,
-      "practice": {
-        "practice_id": 1,
-        "name": "TEST"
-      },
-      "provider": {
-        "user_id": null,
-        "first_name": null,
-        "last_name": null,
-        "provider_type": null,
-        "provider_number": null,
-        "primary_credential": null,
-        "national_provider_id": null,
-        "locum_tenens": "no"
-      },
-      "ready_at": null,
-      "scheduled_at": "2024-08-30T13:00:00Z",
-      "scheduled_end_at": "2024-08-30T14:00:00Z",
-      "scheduled_procedure": "",
-      "schema": "database-unnamed",
-      "status": "UNCONFIRMED",
-      "supervisor": {
-        "user_id": null,
-        "first_name": null,
-        "last_name": null,
-        "provider_type": null,
-        "provider_number": null,
-        "primary_credential": null,
-        "national_provider_id": null,
-        "locum_tenens": "no"
-      },
-      "synthetic_case_id": "database-unnamed-306125",
-      "updated_at": "2024-08-30T20:46:46Z"
-    },
-    ...
+      ]
+    }
   ]
 }
 ```
+
+---
+
+## Important Notes
+
+- `limit` is required and cannot exceed the configured maximum (currently 1000).
+- If no cases match, a `201` response will return an empty `cases` array.
+- `offset` defaults to `0` if not specified.
+- The default `date_target` is `scheduled_at` if not included.
+- All datetime values must be provided in UTC format.
+- Cases matching either `practice_ids` OR `location_ids` will be returned (logical OR).
+- To filter by `ops_data`, each item must have `case_identifier="true"`.
