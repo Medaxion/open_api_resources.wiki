@@ -116,8 +116,6 @@ curl -X POST \
 }
 ```
 
----
-
 ## XML Request Structure
 
 ```xml
@@ -169,10 +167,6 @@ curl -X POST \
 
 ## Response Format
 
-
-
----
-
 ### JSON Response
 
 ```json
@@ -215,8 +209,6 @@ curl -X POST \
   ]
 }
 ```
-
----
 
 ### XML Response
 
