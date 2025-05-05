@@ -262,5 +262,5 @@ curl -X POST \
 - `offset` defaults to `0` if not specified.
 - The default `date_target` is `scheduled_at` if not included.
 - All datetime values must be provided in UTC format.
-- Cases matching either `practice_ids` OR `location_ids` will be returned (logical OR).
+- Cases matching either `practice_ids` **_OR_** `location_ids` will be returned (logical OR).
 - To filter by `ops_data`, each item must have `case_identifier="true"`.
