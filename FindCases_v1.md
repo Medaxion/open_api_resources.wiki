@@ -46,6 +46,40 @@ Unconfirmed cases are excluded by default unless explicitly included in the `sta
 
 ---
 
+## Sample Request
+
+### JSON Example (cURL)
+
+```bash
+curl -X POST \
+  https://X:your_token@your_site.medaxion.com/open_api/v1/case_queries.json \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": {
+      "patient_first_name": "Timothy",
+      "patient_last_name": "Lombart",
+      "patient_dob": "20120102",
+      "case_number": "ABC456",
+      "patient_number": "M12",
+      "status": "POSTOP",
+      "location_id": "42",
+      "postop_at": {
+        "begin": "201902241930",
+        "end": "202003241930"
+      },
+      "ops_data": [
+        {
+          "hidden": "true",
+          "case_identifier": "true",
+          "key": "lorem",
+          "value": "ipsum"
+        }
+      ]
+    }
+  }'
+
+---
+
 ## XML Request Structure
 
 ```xml
