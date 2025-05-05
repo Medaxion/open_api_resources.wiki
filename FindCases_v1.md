@@ -81,6 +81,43 @@ curl -X POST \
 
 ---
 
+## JSON Request Structure
+
+```json
+{
+  "paginated_case_query": {
+    "status": [
+      "POSTOP",
+      "INTRAOP",
+      "UNCONFIRMED"
+    ],
+    "practice_ids": [4],
+    "location_ids": [324, 325, 328],
+    "date_target": "scheduled_at",
+    "date_range": {
+      "begin": "20240418215325",
+      "end": "20250418215325"
+    },
+    "ops_data": [
+      {
+        "case_identifier": "true",
+        "key": "lorem",
+        "value": "ipsum"
+      },
+      {
+        "case_identifier": "true",
+        "key": "foo",
+        "value": "bar"
+      }
+    ],
+    "limit": 100,
+    "offset": 0
+  }
+}
+```
+
+---
+
 ## XML Request Structure
 
 ```xml
@@ -116,43 +153,6 @@ curl -X POST \
   <limit type="integer">100</limit>
   <offset type="integer">0</offset>
 </paginated-case-query>
-```
-
----
-
-## JSON Request Structure
-
-```json
-{
-  "paginated_case_query": {
-    "status": [
-      "POSTOP",
-      "INTRAOP",
-      "UNCONFIRMED"
-    ],
-    "practice_ids": [4],
-    "location_ids": [324, 325, 328],
-    "date_target": "scheduled_at",
-    "date_range": {
-      "begin": "20240418215325",
-      "end": "20250418215325"
-    },
-    "ops_data": [
-      {
-        "case_identifier": "true",
-        "key": "lorem",
-        "value": "ipsum"
-      },
-      {
-        "case_identifier": "true",
-        "key": "foo",
-        "value": "bar"
-      }
-    ],
-    "limit": 100,
-    "offset": 0
-  }
-}
 ```
 
 ---
