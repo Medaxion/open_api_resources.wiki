@@ -69,11 +69,10 @@ curl -X POST \
         }
       ]
     }
-  }'
+  }
+```
 
 ---
-
-
 
 ## JSON Request Structure
 
@@ -104,6 +103,7 @@ curl -X POST \
         "case_number": "ABC456"
     }
 }
+
 ```
 
 ## XML Request Structure
@@ -141,72 +141,7 @@ curl -X POST \
 
 ## Response Format
 
-### XML
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<cases type="array">
-  <case>
-    <case-id type="integer">288723</case-id>
-    <schema>lorem-ipsum</schema>
-    <synthetic-case-id>lorem-ipsum-288723</synthetic-case-id>
-    <case-number>R00022542</case-number>
-    <billing-account-number>7778889990</billing-account-number>
-    <custom-entries type="array">
-      <custom-entry>
-        <value>VR13631521</value>
-        <sysid>prepay_acct</sysid>
-        <label>Prepay Acct</label>
-      </custom-entry>
-    </custom-entries>
-    <scheduled-at type="dateTime">2020-06-12T20:00:00Z</scheduled-at>
-    <scheduled-end-at type="dateTime">2020-06-12T20:30:00Z</scheduled-end-at>
-    <updated-at type="dateTime">2020-06-11T22:57:49Z</updated-at>
-    <arrived-at nil="true"/>
-    <intraop-at nil="true"/>
-    <postop-at nil="true"/>
-    <ready-at nil="true"/>
-    <cancelled-at type="dateTime">2020-06-11T04:30:11Z</cancelled-at>
-    <abandoned-at nil="true"/>
-    <discharged-at nil="true"/>
-    <status>CANCELLED</status>
-    <sex>Undifferentiated</sex>
-    <scheduled-procedure>Hernia Repair</scheduled-procedure>
-    <preop-assessment-complete type="boolean">true</preop-assessment-complete>
-    <location>
-      <name>Valley Hills</name>
-      <number nil="true"/>
-      <location-id type="integer">312</location-id>
-      <location-tag>
-        <name nil="true"/>
-        <number>001</number>
-        <sysid>gi</sysid>
-        <syslabel>Valley Hills GI</syslabel>
-      </location-tag>
-    </location>
-    <patient>
-      <patient-id type="integer">294771</patient-id>
-      <patient-number>M0002545</patient-number>
-      <first-name>Timothy</first-name>
-      <last-name>Lombart</last-name>
-      <middle-name></middle-name>
-      <date-of-birth type="dateTime">1984-09-06T06:00:00Z</date-of-birth>
-      <phone-number>1234567890</phone-number>
-      <zip-code>11111</zip-code>
-      <email>somebody@nowhere.not</email>
-    </patient>
-    <ops-data type="array">
-      <ops-datum>
-        <key>lorem</key>
-        <value>ipsum</value>
-        <hidden type="boolean">true</hidden>
-      </ops-datum>
-    </ops-data>
-  </case>
-</cases>
-```
-
-### JSON
+### JSON Réponse
 
 ```json
 {
@@ -276,6 +211,71 @@ curl -X POST \
         }
     ]
 }
+```
+
+### XML Response
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<cases type="array">
+  <case>
+    <case-id type="integer">288723</case-id>
+    <schema>lorem-ipsum</schema>
+    <synthetic-case-id>lorem-ipsum-288723</synthetic-case-id>
+    <case-number>R00022542</case-number>
+    <billing-account-number>7778889990</billing-account-number>
+    <custom-entries type="array">
+      <custom-entry>
+        <value>VR13631521</value>
+        <sysid>prepay_acct</sysid>
+        <label>Prepay Acct</label>
+      </custom-entry>
+    </custom-entries>
+    <scheduled-at type="dateTime">2020-06-12T20:00:00Z</scheduled-at>
+    <scheduled-end-at type="dateTime">2020-06-12T20:30:00Z</scheduled-end-at>
+    <updated-at type="dateTime">2020-06-11T22:57:49Z</updated-at>
+    <arrived-at nil="true"/>
+    <intraop-at nil="true"/>
+    <postop-at nil="true"/>
+    <ready-at nil="true"/>
+    <cancelled-at type="dateTime">2020-06-11T04:30:11Z</cancelled-at>
+    <abandoned-at nil="true"/>
+    <discharged-at nil="true"/>
+    <status>CANCELLED</status>
+    <sex>Undifferentiated</sex>
+    <scheduled-procedure>Hernia Repair</scheduled-procedure>
+    <preop-assessment-complete type="boolean">true</preop-assessment-complete>
+    <location>
+      <name>Valley Hills</name>
+      <number nil="true"/>
+      <location-id type="integer">312</location-id>
+      <location-tag>
+        <name nil="true"/>
+        <number>001</number>
+        <sysid>gi</sysid>
+        <syslabel>Valley Hills GI</syslabel>
+      </location-tag>
+    </location>
+    <patient>
+      <patient-id type="integer">294771</patient-id>
+      <patient-number>M0002545</patient-number>
+      <first-name>Timothy</first-name>
+      <last-name>Lombart</last-name>
+      <middle-name></middle-name>
+      <date-of-birth type="dateTime">1984-09-06T06:00:00Z</date-of-birth>
+      <phone-number>1234567890</phone-number>
+      <zip-code>11111</zip-code>
+      <email>somebody@nowhere.not</email>
+    </patient>
+    <ops-data type="array">
+      <ops-datum>
+        <key>lorem</key>
+        <value>ipsum</value>
+        <hidden type="boolean">true</hidden>
+      </ops-datum>
+    </ops-data>
+  </case>
+</cases>
 ```
 
 ---
