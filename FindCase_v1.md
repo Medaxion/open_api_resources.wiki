@@ -139,6 +139,8 @@ curl -X POST \
 |`201`|Cases retrieved successfully.|
 |`404`|No matching cases found.|
 
+---
+
 ## Response Format
 
 ### JSON Réponse
