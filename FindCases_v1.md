@@ -169,52 +169,11 @@ curl -X POST \
 
 ## Response Format
 
-### XML
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<cases type="array">
-  <case>
-    <case-id type="integer">306125</case-id>
-    <scheduled-at type="dateTime">2024-08-30T13:00:00Z</scheduled-at>
-    <status>UNCONFIRMED</status>
-    <synthetic-case-id>database-unnamed-306125</synthetic-case-id>
-    <updated-at type="dateTime">2024-08-30T20:46:46Z</updated-at>
-    <practice>
-      <practice-id type="integer">1</practice-id>
-      <name>TEST</name>
-    </practice>
-    <location>
-      <location-id type="integer">324</location-id>
-      <name>Alpha</name>
-      <location-tag>
-        <name>Main</name>
-        <number>1902</number>
-        <sysid>1902</sysid>
-        <syslabel>1902</syslabel>
-      </location-tag>
-    </location>
-    <patient>
-      <patient-id type="integer">311852</patient-id>
-      <first-name>Test</first-name>
-      <last-name>Smith</last-name>
-      <date-of-birth nil="true" />
-    </patient>
-    <ops-data type="array">
-      <ops-datum>
-        <key>foo</key>
-        <value>bar</value>
-        <hidden type="boolean">false</hidden>
-      </ops-datum>
-    </ops-data>
-  </case>
-  ...
-</cases>
-```
 
 ---
 
-### JSON
+### JSON Request Structure
 
 ```json
 {
@@ -255,6 +214,51 @@ curl -X POST \
     }
   ]
 }
+```
+
+---
+
+### XML Request Structure
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<cases type="array">
+  <case>
+    <case-id type="integer">306125</case-id>
+    <scheduled-at type="dateTime">2024-08-30T13:00:00Z</scheduled-at>
+    <status>UNCONFIRMED</status>
+    <synthetic-case-id>database-unnamed-306125</synthetic-case-id>
+    <updated-at type="dateTime">2024-08-30T20:46:46Z</updated-at>
+    <practice>
+      <practice-id type="integer">1</practice-id>
+      <name>TEST</name>
+    </practice>
+    <location>
+      <location-id type="integer">324</location-id>
+      <name>Alpha</name>
+      <location-tag>
+        <name>Main</name>
+        <number>1902</number>
+        <sysid>1902</sysid>
+        <syslabel>1902</syslabel>
+      </location-tag>
+    </location>
+    <patient>
+      <patient-id type="integer">311852</patient-id>
+      <first-name>Test</first-name>
+      <last-name>Smith</last-name>
+      <date-of-birth nil="true" />
+    </patient>
+    <ops-data type="array">
+      <ops-datum>
+        <key>foo</key>
+        <value>bar</value>
+        <hidden type="boolean">false</hidden>
+      </ops-datum>
+    </ops-data>
+  </case>
+  ...
+</cases>
 ```
 
 ---
