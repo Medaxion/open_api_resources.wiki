@@ -111,7 +111,7 @@ curl -X POST \
 ```xml
 <query>
 	<status>POSTOP</status>
-	<location_id>42</location_id>
+	<location-id>42</location-id>
 	<postop-at>
 		<begin type='datetime'>201902241930</begin>
 		<end type='datetime'>202003241930</end>
@@ -150,12 +150,12 @@ curl -X POST \
     "cases":
     [
         {
-            "case-id": 189613,
+            "case_id": 189613,
             "schema": "lorem-ipsum",
-            "synthetic-case-id": "lorem-ipsum-189613",
-            "case-number": "R00022542",
-            "billing-account-number": "7778889990",
-            "custom-entries":
+            "synthetic_case_id": "lorem-ipsum-189613",
+            "case_number": "R00022542",
+            "billing_account_number": "7778889990",
+            "custom_entries":
             [
                 {
                     "value": "VR13631521",
@@ -163,20 +163,20 @@ curl -X POST \
                     "label": "Prepay Acct"
                 }
             ],
-            "scheduled-at": "2020-03-10T20:00:00Z",
-            "scheduled-end-at": "2020-03-10T20:30:00Z",
-            "updated-at": "2020-03-11T22:57:49Z",
-            "arrived-at": null,
-            "intraop-at": null,
-            "postop-at": null,
-            "ready-at": null,
-            "cancelled-at": "2020-03-11T04:30:11Z",
-            "abandoned-at": null,
-            "discharged-at": null,
+            "scheduled_at": "2020-03-10T20:00:00Z",
+            "scheduled_end_at": "2020-03-10T20:30:00Z",
+            "updated_at": "2020-03-11T22:57:49Z",
+            "arrived_at": null,
+            "intraop_at": null,
+            "postop_at": null,
+            "ready_at": null,
+            "cancelled_at": "2020-03-11T04:30:11Z",
+            "abandoned_at": null,
+            "discharged_at": null,
             "status": "CANCELLED",
             "sex": "Undifferentiated",
-            "scheduled-procedure": "Hernia Repair",
-            "preop-assessment-complete": true,
+            "scheduled_procedure": "Hernia Repair",
+            "preop_assessment_complete": true,
             "location":
             {
                 "name": "Valley Hils",
@@ -192,17 +192,17 @@ curl -X POST \
             },
             "patient":
             {
-                "patient-id": 294771,
-                "patient-number": "M0002545",
-                "first-name": "Timothy",
-                "last-name": "Lombart",
-                "middle-name": "",
-                "date-of-birth": "1991-01-01T06:00:00Z",
-                "phone-number": "1234567890",
-                "zip-code": "11111",
+                "patient_id": 294771,
+                "patient_number": "M0002545",
+                "first_name": "Timothy",
+                "last_name": "Lombart",
+                "middle_name": "",
+                "date_of_birth": "1991-01-01T06:00:00Z",
+                "phone_number": "1234567890",
+                "zip_code": "11111",
                 "email": "someone@nowhere.not"
             },
-            "ops-data":
+            "ops_data":
             [
                 {
                     "key": "lorem",
