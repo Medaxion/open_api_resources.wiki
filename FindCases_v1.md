@@ -37,6 +37,14 @@ POST => X:{authorization_token}@{base_url}/open_api/v1/paginated_case_queries.(x
 - `practice_ids`
 - `location_ids`
 - `status` (one or more allowed values)
+  - Available values:
+    - `UNCONFIRMED` - Case created, no scheduled DoS
+    - `PREARRIVE` - Case scheduled, not in the hands of a Clinician
+    - `PREOP` - Patient has arrived, but Anesthesia Start not set
+    - `INTRAOP` - Anesthesia Start set, Anesthesia Stop not set
+    - `POSTOP` - Anesthesia Stop set
+    - `ABANDONED` - Anesthesia Start set, case has not been touched in 2h, currently 11:30pm in the local timezone of the case
+    - `CANCELLED` - Case was cancelled, manually or by system
 - `ops_data` (requires `case_identifier="true"` on each datum)
 - `offset` (defaults to `0`)
 
