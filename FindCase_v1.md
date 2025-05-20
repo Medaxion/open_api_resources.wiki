@@ -30,7 +30,7 @@ POST => X:{schedule_token}@{base_url}/open_api/v1/case_queries.(xml|json)
 
 **Optional parameters:**
 
-- `status` (one or more allowed values)
+- Status (one or more allowed values)
   - Available values:
     - `UNCONFIRMED` - Case created, no scheduled DoS
     - `PREARRIVE` - Case scheduled, not in the hands of a Clinician
