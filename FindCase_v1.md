@@ -30,7 +30,15 @@ POST => X:{schedule_token}@{base_url}/open_api/v1/case_queries.(xml|json)
 
 **Optional parameters:**
 
-- Status
+- `status` (one or more allowed values)
+  - Available values:
+    - `UNCONFIRMED` - Case created, no scheduled DoS
+    - `PREARRIVE` - Case scheduled, not in the hands of a Clinician
+    - `PREOP` - Patient has arrived, but Anesthesia Start not set
+    - `INTRAOP` - Anesthesia Start set, Anesthesia Stop not set
+    - `POSTOP` - Anesthesia Stop set
+    - `ABANDONED` - Anesthesia Start set, currently 11:30pm local to the case, no entries in 2h
+    - `CANCELLED` - Case was cancelled, manually or by system
 - Location ID
 - Location Tag (requires Location ID)
 - Timestamps (`*_at` fields like `postop_at`, `scheduled_at`, etc.)
