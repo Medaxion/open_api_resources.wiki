@@ -43,8 +43,8 @@ POST => X:{authorization_token}@{base_url}/open_api/v1/paginated_case_queries.(x
     - `PREOP` - Patient has arrived, but Anesthesia Start not set
     - `INTRAOP` - Anesthesia Start set, Anesthesia Stop not set
     - `POSTOP` - Anesthesia Stop set
-    - `ABANDONED` - Anesthesia Start set, currently 11:30pm local to the case, no entries in 2h
-    - `CANCELLED` - Case was cancelled, manually or by system
+    - `ABANDONED` - Case Preop or Intraop, abandons at 11:30pm local to the case, for inactivity 
+    - `CANCELLED` - Case was cancelled, manually or by system/feed
 - `ops_data` (requires `case_identifier="true"` on each datum)
 - `offset` (defaults to `0`)
 
