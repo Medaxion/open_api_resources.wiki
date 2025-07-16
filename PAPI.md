@@ -13,7 +13,7 @@ PAPI accepts a **fully qualified case object**, processes it, and makes API call
 ### **Endpoint**
 
 ```http
-POST => {api_host}/papi/v1/cases
+POST => {api_host}/v1/
 ```
 
 ### **Headers**
