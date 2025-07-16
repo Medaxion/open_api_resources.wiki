@@ -53,6 +53,7 @@ GET => {api_host}/v1/matching_rules => will return all implemented matching rule
 ## Normalizations
 
 Normalizations temporarily modify inbound data to enhance matching accuracy. They do not affect data outside SMS.
+NOTE: See the normalizations documentation endpoint shown above for the current active list of normalizations.
 
 | Normalization Keyword | Behavior | Affected Fields |
 |-----------------------|----------|-----------------------|
@@ -72,6 +73,7 @@ Normalizations temporarily modify inbound data to enhance matching accuracy. The
 ## Matching Rules
 
 Matching rules evaluate provided data against existing cases to find matches.
+NOTE: See the matching rules documentation endpoint shown above for the current active list of matching rules.
 
 | Matching Rule Keyword | Description |
 |-----------------------|-------------|
