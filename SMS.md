@@ -2,6 +2,12 @@
 
 The Subject Matching Service (SMS) wraps the Pulse Open API Find Case endpoint, adding configurable normalization and matching rule functionality.
 
+### **Endpoint**
+
+```http
+POST => {api_host}/v1/
+```
+
 ## Request Format
 
 - **HTTP Method:** `POST`
