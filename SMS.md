@@ -50,6 +50,8 @@ GET => {api_host}/v1/matching_rules => will return all implemented matching rule
 | `matching_rules`      | **Yes**  | Array of matching rule keywords (see below); evaluated in order. |
 | `case_json`           | **Yes**  | JSON object representing a case with required metadata per matching rules. |
 
+**Important Note on case_json Structure:** SMS and PAPI use the same `case_json` structure. Any case object prepared for SMS matching can be used directly with PAPI for creating or updating cases. This allows seamless workflow integration: search with SMS, then pass the same case data to PAPI for operations.
+
 ### Example Request
 
 ```json
