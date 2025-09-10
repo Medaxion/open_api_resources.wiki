@@ -59,8 +59,10 @@ Authorization: Bearer {api_token}
   "api_token": "string"
 }
 ```
-
-**Important:** The `case_json` field must contain a `case` wrapper object around the actual case data.
+**Important Note:** PAPI and SMS use identical `case_json` structures. This means you can:
+- Use the same case object for both SMS matching and PAPI operations without modification
+- Pass your complete case data between services seamlessly
+- Maintain one consistent data structure across your entire workflow
 
 #### **Required Fields for CRUD Operations**
 
