@@ -2,6 +2,24 @@
 
 The Subject Matching Service (SMS) wraps the Pulse Open API Find Case endpoint, adding configurable normalization and matching rule functionality.
 
+### Integration with PAPI Service
+
+SMS typically works in conjunction with the PAPI Service for complete case management workflows:
+
+**Common Integration Patterns:**
+1. **No Match (404)**: Use PAPI to create a new case
+2. **Single Match** (`singleton_match: true`): Returns one `case_id` for targeted PAPI update
+3. **Multiple Matches** (`singleton_match: false`): Returns array of cases for:
+   - Batch updates (iterate through each `case_id` with PAPI)
+   - Selection logic (choose specific cases to update)
+
+**Workflow Examples:**
+```
+SMS search → 404 (no match) → PAPI create new case
+SMS search → 200 (single match) → PAPI update with case_id
+SMS search → 200 (multiple matches) → Select/iterate cases → PAPI updates
+```
+
 ### **Functional Endpoint**
 
 ```http
@@ -49,6 +67,7 @@ GET => {api_host}/v1/matching_rules => will return all implemented matching rule
 ```
 
 ---
+
 ## Normalizations
 
 Normalizations temporarily modify field values from the `case_json` request to enhance matching accuracy. They do not affect data outside SMS.
@@ -130,6 +149,7 @@ In this example:
 - `remove_diacriticals` converts "José García" to "Jose Garcia"
 - `to_upper` converts to "JOSE GARCIA"
 - The matching rule then uses the normalized date and FIN values for comparison
+
 ---
 
 ## Matching Rules
@@ -152,12 +172,12 @@ Matching rules evaluate provided data against existing cases to find matches. Ru
 | `dob` | `patient_dob` | Date of birth |
 | `gender` | `gender` | Patient gender |
 | `ops_data_*_uid` | `ops_data` array with matching key | Ops data lookup |
-| `*_dos` | `start_time` | Requires `dos_from_datetimes` normalization |
+| `*_dos` | `start_time` | Benefits from `dos_from_datetimes` normalization |
 
 ### Available Matching Rules
 
-| Matching Rule Keyword | Fields Used for Matching | DOS Normalization Required |
-|-----------------------|--------------------------|---------------------------|
+| Matching Rule Keyword | Fields Used for Matching | DOS Normalization Recommended |
+|-----------------------|--------------------------|------------------------------|
 | `dob` | patient_dob | No |
 | `fin` | number | No |
 | `fin_and_ops_data_aux_uid` | number, ops_data[key="aux_uid"] | No |
@@ -201,7 +221,7 @@ Matching rules evaluate provided data against existing cases to find matches. Ru
   "api_token": "your_token",
   "api_host": "your_api_host",
   "normalizations": [
-    "dos_from_datetimes",  // REQUIRED for DOS matching rules
+    "dos_from_datetimes",  // Recommended for date-only DOS matching
     "to_upper"
   ],
   "matching_rules": [
@@ -268,11 +288,22 @@ Matching rules evaluate provided data against existing cases to find matches. Ru
 
 | Field | Description |
 |-------|-------------|
-| `error` | Error message, if applicable. |
-| `matching_synthetic_case_ids` | Matching case IDs. |
-| `normalizations` | Normalizations applied. |
-| `match_report` | Detailed results for each rule. |
+| `error` | Error message, if applicable |
+| `matching_synthetic_case_ids` | Array of matching case IDs (single element if `singleton_match: true`) |
+| `normalizations` | Array of normalizations that were applied |
+| `match_report` | Detailed results for each matching rule evaluated |
+
+**Response Behaviors:**
+- With `singleton_match: true`: Returns at most one case_id, even if multiple matches exist. Returns `404` if multiple matches are found.
+- With `singleton_match: false`: Returns all matching case_ids for batch operations
+- Empty array in a `200` response indicates matches were found but filtered out
 
 ## Matching Logic
 
-Matching rules are applied sequentially to candidates returned from the initial Pulse Open API Find Case query. Matching stops after the first successful match if `singleton_match` is `true`; otherwise, evaluation continues. SMS returns `404 Not Found` if no successful match is found.
+Matching rules are applied sequentially to candidates returned from the initial Pulse Open API Find Case query.
+
+**Singleton Match Behavior:**
+- When `singleton_match: true`: Matching succeeds only if exactly one match is found. Returns `404` for no matches or multiple matches.
+- When `singleton_match: false`: All matching cases are returned, allowing for batch operations or selection logic.
+
+SMS returns `404 Not Found` if no successful match is found. Use this response to trigger new case creation via PAPI.
