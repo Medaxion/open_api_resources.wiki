@@ -134,35 +134,121 @@ In this example:
 
 ## Matching Rules
 
-Matching rules evaluate provided data against existing cases to find matches.
-NOTE: See the matching rules documentation endpoint shown above for the current active list of matching rules.
+Matching rules evaluate provided data against existing cases to find matches. Rules are applied sequentially to candidates returned from the initial Pulse Open API Find Case query.
 
-| Matching Rule Keyword | Description |
-|-----------------------|-------------|
-| `reduce_on_first_last` | First and Last names |
-| `reduce_on_fin` | FIN |
-| `reduce_on_first_last_dob` | First Name, Last Name, DOB |
-| `reduce_on_first_last_dob_dos_scheduled` | First Name, Last Name, DOB, Scheduled DOS |
-| `reduce_on_mrn` | MRN |
-| `reduce_on_mrn_dos_scheduled` | MRN, Scheduled DOS |
-| `reduce_on_ops_data_aux_uid` | Ops Data Aux UID |
-| `reduce_on_ops_data_case_uid` | Ops Data Case UID |
-| `reduce_on_fin_dos_intraop` | FIN, IntraOp DOS |
-| `reduce_on_fin_dos_postop` | FIN, PostOp DOS |
-| `reduce_on_fin_dos_scheduled` | FIN, Scheduled DOS |
-| `reduce_on_first_last_dob_dos_intraop` | First Name, Last Name, DOB, IntraOp DOS |
-| `reduce_on_first_last_dob_dos_post_op` | First Name, Last Name, DOB, PostOp DOS |
-| `reduce_on_first_last_dos_intraop` | First Name, Last Name, IntraOp DOS |
-| `reduce_on_first_last_dos_postop` | First Name, Last Name, PostOp DOS |
-| `reduce_on_first_last_dos_scheduled` | First Name, Last Name, Scheduled DOS |
-| `reduce_on_mrn_dos_intraop` | MRN, IntraOp DOS |
-| `reduce_on_mrn_dos_postop` | MRN, PostOp DOS |
-| `reduce_on_mrn_first_last_dob_dos_intraop_gender` | MRN, First Name, Last Name, DOB, IntraOp DOS, Gender |
-| `reduce_on_mrn_first_last_dos_intraop_gender` | MRN, First Name, Last Name, IntraOp DOS, Gender, FIN |
-| `reduce_on_mrn_first_last_gender_fin_dob` | MRN, First Name, Last Name, Gender, FIN, DOB |
-| `reduce_on_mrn_first_last_fin_dob_dos_intraop` | MRN, First Name, Last Name, FIN, DOB, IntraOp DOS |
-| `reduce_on_fin_first3_last3_dob_dos_intraop_gender` | FIN, first 3 letters of First Name, first 3 letters of Last Name, DOB, IntraOp DOS, Gender |
-| `reduce_on_first_last_dob_dos_intraop_gender` | First Name, Last Name, DOB, IntraOp DOS, Gender |
+**Important:** 
+- All DOS-related matching rules **require** the `dos_from_datetimes` normalization to be included in your request
+- Rules use the actual JSON field names from your `case_json` (see Field Name Reference below)
+- Matching stops after the first successful match if `singleton_match` is `true`
+
+### Field Name Reference
+
+| What the rule name says | Actual JSON field to provide | Description |
+|------------------------|------------------------------|-------------|
+| `fin` | `number` | Case/FIN number |
+| `mrn` | `patient_number` | Patient/MRN number |
+| `name` | `patient_first_name`, `patient_last_name` | Patient name fields |
+| `name3` | `patient_first_name`, `patient_last_name` | Uses first 3 letters only |
+| `dob` | `patient_dob` | Date of birth |
+| `gender` | `gender` | Patient gender |
+| `ops_data_*_uid` | `ops_data` array with matching key | Ops data lookup |
+| `*_dos` | `start_time` | Requires `dos_from_datetimes` normalization |
+
+### Available Matching Rules
+
+| Matching Rule Keyword | Fields Used for Matching | DOS Normalization Required |
+|-----------------------|--------------------------|---------------------------|
+| `dob` | patient_dob | No |
+| `fin` | number | No |
+| `fin_and_ops_data_aux_uid` | number, ops_data[key="aux_uid"] | No |
+| `gender` | gender | No |
+| `intraop_dos` | start_time (compared as intraop date) | **Yes** |
+| `intraop_dos_and_fin` | number, start_time (compared as intraop date) | **Yes** |
+| `intraop_dos_and_mrn` | patient_number, start_time (compared as intraop date) | **Yes** |
+| `intraop_dos_and_name` | patient_first_name, patient_last_name, start_time (compared as intraop date) | **Yes** |
+| `intraop_dos_and_name_and_dob` | patient_first_name, patient_last_name, patient_dob, start_time (compared as intraop date) | **Yes** |
+| `mrn` | patient_number | No |
+| `mrn_and_name_and_dob_and_fin_and_intraop_dos` | patient_number, patient_first_name, patient_last_name, patient_dob, number, start_time (compared as intraop date) | **Yes** |
+| `mrn_and_name_and_dob_and_gender_and_fin` | patient_number, patient_first_name, patient_last_name, patient_dob, gender, number | No |
+| `mrn_and_name_and_dob_and_gender_and_intraop_dos` | patient_number, patient_first_name, patient_last_name, patient_dob, gender, start_time (compared as intraop date) | **Yes** |
+| `mrn_and_name_and_gender_intraop_dos` | patient_number, patient_first_name, patient_last_name, gender, start_time (compared as intraop date) | **Yes** |
+| `name` | patient_first_name, patient_last_name | No |
+| `name3` | patient_first_name (first 3 letters), patient_last_name (first 3 letters) | No |
+| `name3_and_fin_and_dob_and_gender_and_intraop_dos` | patient_first_name (first 3 letters), patient_last_name (first 3 letters), number, patient_dob, gender, start_time (compared as intraop date) | **Yes** |
+| `name_and_dob` | patient_first_name, patient_last_name, patient_dob | No |
+| `name_and_dob_and_gender` | patient_first_name, patient_last_name, patient_dob, gender | No |
+| `name_and_dob_and_gender_intraop_dos` | patient_first_name, patient_last_name, patient_dob, gender, start_time (compared as intraop date) | **Yes** |
+| `name_and_gender` | patient_first_name, patient_last_name, gender | No |
+| `ops_data_aux_uid` | ops_data[key="aux_uid"] | No |
+| `ops_data_case_uid` | ops_data[key="case_uid"] | No |
+| `patient_first_name3` | patient_first_name (first 3 letters) | No |
+| `patient_last_name3` | patient_last_name (first 3 letters) | No |
+| `postop_dos` | start_time (compared as postop date) | **Yes** |
+| `postop_dos_and_fin` | number, start_time (compared as postop date) | **Yes** |
+| `postop_dos_and_mrn` | patient_number, start_time (compared as postop date) | **Yes** |
+| `postop_dos_and_name` | patient_first_name, patient_last_name, start_time (compared as postop date) | **Yes** |
+| `postop_dos_and_name_and_dob` | patient_first_name, patient_last_name, patient_dob, start_time (compared as postop date) | **Yes** |
+| `scheduled_dos` | start_time (compared as scheduled date) | **Yes** |
+| `scheduled_dos_and_fin` | number, start_time (compared as scheduled date) | **Yes** |
+| `scheduled_dos_and_mrn` | patient_number, start_time (compared as scheduled date) | **Yes** |
+| `scheduled_dos_and_name` | patient_first_name, patient_last_name, start_time (compared as scheduled date) | **Yes** |
+| `scheduled_dos_and_name_and_dob` | patient_first_name, patient_last_name, patient_dob, start_time (compared as scheduled date) | **Yes** |
+
+### Example Request with DOS Matching
+
+```json
+{
+  "api_token": "your_token",
+  "api_host": "your_api_host",
+  "normalizations": [
+    "dos_from_datetimes",  // REQUIRED for DOS matching rules
+    "to_upper"
+  ],
+  "matching_rules": [
+    "scheduled_dos_and_mrn",  // Will use start_time as scheduled date
+    "name_and_dob"            // Fallback if first rule doesn't match
+  ],
+  "case_json": {
+    "patient_number": "123456",
+    "patient_first_name": "John",
+    "patient_last_name": "Smith",
+    "patient_dob": "1980-05-15",
+    "start_time": "2024-01-15T07:30:00-05:00"
+  }
+}
+```
+
+### Example Request with Ops Data Matching
+
+```json
+{
+  "api_token": "your_token",
+  "api_host": "your_api_host",
+  "matching_rules": ["ops_data_aux_uid"],
+  "case_json": {
+    "ops_data": [
+      {
+        "key": "aux_uid",
+        "value": "ABC123"
+      },
+      {
+        "key": "other_data",
+        "value": "XYZ"
+      }
+    ]
+  }
+}
+```
+
+### Notes
+
+- The `name3` rules match using only the first 3 letters of names, useful for handling nicknames or spelling variations
+- The `ops_data` fields look for specific key-value pairs within the ops_data array
+- Without `dos_from_datetimes`, DOS rules compare full datetimes (date + time)
+- With `dos_from_datetimes`, DOS rules compare dates only (time stripped)
+- Use the normalization for intraop/postop matching when source systems only have date information
+- Skip the normalization for scheduled cases if you need to distinguish multiple appointments on the same day
+- Rules are evaluated in the order specified in the `matching_rules` array
 
 ---
 
