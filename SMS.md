@@ -137,7 +137,7 @@ In this example:
 Matching rules evaluate provided data against existing cases to find matches. Rules are applied sequentially to candidates returned from the initial Pulse Open API Find Case query.
 
 **Important:** 
-- All DOS-related matching rules **require** the `dos_from_datetimes` normalization to be included in your request
+- DOS-related matching rules typically benefit from the `dos_from_datetimes` normalization for date-only comparison
 - Rules use the actual JSON field names from your `case_json` (see Field Name Reference below)
 - Matching stops after the first successful match if `singleton_match` is `true`
 
