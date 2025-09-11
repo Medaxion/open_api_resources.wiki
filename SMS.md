@@ -344,7 +344,7 @@ When cases are found and evaluated but none match the rules:
         "matching_synthetic_case_ids": [],  // No matches for this rule
         "candidate_results": [
           {
-            "synthetic_case_id": "uat-wasound-1768786",
+            "synthetic_case_id": "uat-acustomer-1768786",
             "name": "scheduled_dos_and_fin",
             "is_match": false,  // This candidate didn't match
             "comparisons": [
@@ -372,7 +372,7 @@ When cases are found and evaluated but none match the rules:
         "matching_synthetic_case_ids": [],
         "candidate_results": [
           {
-            "synthetic_case_id": "uat-wasound-1768786",
+            "synthetic_case_id": "uat-acustomer-1768786",
             "name": "fin",
             "is_match": false,
             "comparisons": [
@@ -420,10 +420,10 @@ When at least one case matches the rules:
       {
         "matching_rule": "fin",
         "is_success": true,  // Second rule matched!
-        "matching_synthetic_case_ids": ["uat-wasound-2514379"],  // Matches for this rule
+        "matching_synthetic_case_ids": ["uat-acustomer-2514379"],  // Matches for this rule
         "candidate_results": [
           {
-            "synthetic_case_id": "uat-wasound-1772017",
+            "synthetic_case_id": "uat-acustomer-1772017",
             "name": "fin",
             "is_match": false,  // First candidate didn't match
             "comparisons": [
@@ -440,7 +440,7 @@ When at least one case matches the rules:
             ]
           },
           {
-            "synthetic_case_id": "uat-wasound-2514379",
+            "synthetic_case_id": "uat-acustomer-2514379",
             "name": "fin",
             "is_match": true,  // Second candidate matched!
             "comparisons": [
@@ -459,7 +459,7 @@ When at least one case matches the rules:
         ]
       }
     ],
-    "matching_synthetic_case_ids": ["uat-wasound-2514379"],  // ← Has matches = 200 response
+    "matching_synthetic_case_ids": ["uat-acustomer-2514379"],  // ← Has matches = 200 response
     "normalizations": ["dos_from_datetimes", "abbreviate_gender"]
   }
 }
