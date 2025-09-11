@@ -309,3 +309,177 @@ Matching rules are applied sequentially to candidates returned from the initial 
 - When `singleton_match: false`: All matching cases are returned, allowing for batch operations or selection logic.
 
 SMS returns `404 Not Found` if no successful match is found. Use this response to trigger new case creation via PAPI.
+
+## Response Examples
+
+### Understanding the Response Structure
+
+The SMS response contains detailed matching information at multiple levels. **The root-level `matching_synthetic_case_ids` array is the actual result** - this determines whether the API returns 200 (matches found) or 404 (no matches).
+
+### Example 1: No Candidates Found (404 Response)
+
+When no cases meet the initial query criteria:
+
+```json
+{
+  "response": {
+    "match_report": [],
+    "matching_synthetic_case_ids": [],  // ← Empty = 404 response
+    "normalizations": ["dos_from_datetimes"]
+  }
+}
+```
+
+### Example 2: Candidates Found but No Matches (404 Response)
+
+When cases are found and evaluated but none match the rules:
+
+```json
+{
+  "response": {
+    "match_report": [
+      {
+        "matching_rule": "scheduled_dos_and_fin",
+        "is_success": false,  // Rule did not match
+        "matching_synthetic_case_ids": [],  // No matches for this rule
+        "candidate_results": [
+          {
+            "synthetic_case_id": "uat-wasound-1768786",
+            "name": "scheduled_dos_and_fin",
+            "is_match": false,  // This candidate didn't match
+            "comparisons": [
+              {
+                "name": "scheduled_dos",
+                "is_match": false,
+                "candidate": {
+                  "path": "scheduled_at",
+                  "raw": "2024-10-31T12:15:00Z",
+                  "normalized": "2024-10-31"
+                },
+                "inbound": {
+                  "path": "start_time",
+                  "raw": null,
+                  "normalized": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "matching_rule": "fin",
+        "is_success": false,
+        "matching_synthetic_case_ids": [],
+        "candidate_results": [
+          {
+            "synthetic_case_id": "uat-wasound-1768786",
+            "name": "fin",
+            "is_match": false,
+            "comparisons": [
+              {
+                "name": "case_number",
+                "is_match": false,
+                "candidate": {
+                  "path": "case_number",
+                  "raw": "266438727",
+                  "normalized": "266438727"
+                },
+                "inbound": {
+                  "path": "number",
+                  "raw": "681417418",
+                  "normalized": "681417418"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "matching_synthetic_case_ids": [],  // ← Empty = 404 response
+    "normalizations": ["dos_from_datetimes", "abbreviate_gender"]
+  }
+}
+```
+
+### Example 3: Successful Match (200 Response)
+
+When at least one case matches the rules:
+
+```json
+{
+  "response": {
+    "match_report": [
+      {
+        "matching_rule": "scheduled_dos_and_fin",
+        "is_success": false,  // First rule didn't match
+        "matching_synthetic_case_ids": [],
+        "candidate_results": [
+          // ... candidates that didn't match this rule
+        ]
+      },
+      {
+        "matching_rule": "fin",
+        "is_success": true,  // Second rule matched!
+        "matching_synthetic_case_ids": ["uat-wasound-2514379"],  // Matches for this rule
+        "candidate_results": [
+          {
+            "synthetic_case_id": "uat-wasound-1772017",
+            "name": "fin",
+            "is_match": false,  // First candidate didn't match
+            "comparisons": [
+              {
+                "name": "case_number",
+                "is_match": false,
+                "candidate": {
+                  "normalized": "267069334"
+                },
+                "inbound": {
+                  "normalized": "682622785"
+                }
+              }
+            ]
+          },
+          {
+            "synthetic_case_id": "uat-wasound-2514379",
+            "name": "fin",
+            "is_match": true,  // Second candidate matched!
+            "comparisons": [
+              {
+                "name": "case_number",
+                "is_match": true,
+                "candidate": {
+                  "normalized": "682622785"
+                },
+                "inbound": {
+                  "normalized": "682622785"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "matching_synthetic_case_ids": ["uat-wasound-2514379"],  // ← Has matches = 200 response
+    "normalizations": ["dos_from_datetimes", "abbreviate_gender"]
+  }
+}
+```
+
+### Key Points About the Response
+
+1. **Root-level `matching_synthetic_case_ids`** - This is your actual result:
+   - Empty array = 404 (no matches found)
+   - Populated array = 200 (matches found)
+
+2. **`match_report`** - Detailed debugging information showing:
+   - Which rules were evaluated (`matching_rule`)
+   - Whether each rule succeeded (`is_success`)
+   - Which candidates were considered
+   - How each field comparison was performed
+
+3. **Multiple `matching_synthetic_case_ids` arrays** - Don't confuse these:
+   - Root level = actual result (use this!)
+   - Inside match_report entries = matches for that specific rule
+   - These are provided for debugging, not as the primary result
+
+4. **Rule evaluation stops** - When `singleton_match: true`, evaluation stops after the first successful rule. In Example 3, once the `fin` rule matched, no further rules were evaluated.
