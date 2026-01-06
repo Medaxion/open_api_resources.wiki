@@ -194,6 +194,8 @@ Matching rules evaluate provided data against existing cases to find matches. Ru
 | `mrn_and_name_and_dob_and_gender_and_fin` | patient_number, patient_first_name, patient_last_name, patient_dob, gender, number | No |
 | `mrn_and_name_and_dob_and_gender_and_intraop_dos` | patient_number, patient_first_name, patient_last_name, patient_dob, gender, start_time (compared as intraop date) | **Yes** |
 | `mrn_and_name_and_gender_intraop_dos` | patient_number, patient_first_name, patient_last_name, gender, start_time (compared as intraop date) | **Yes** |
+| `mrn_and_name_and_intraop_dos_and_gender_and_fin` | patient_number, patient_first_name, patient_last_name, start_time (compared as intraop date), gender, number | **Yes** |
+| `mrn_and_name3_and_dob_and_intraop_dos_and_gender` | patient_number, patient_first_name (first 3 letters), patient_last_name (first 3 letters), patient_dob, start_time (compared as intraop date), gender | **Yes** |
 | `name` | patient_first_name, patient_last_name | No |
 | `name3` | patient_first_name (first 3 letters), patient_last_name (first 3 letters) | No |
 | `name3_and_fin_and_dob_and_gender_and_intraop_dos` | patient_first_name (first 3 letters), patient_last_name (first 3 letters), number, patient_dob, gender, start_time (compared as intraop date) | **Yes** |
