@@ -8,6 +8,8 @@
   - [Create Case](CreateCase_v1)
   - [Update Case](UpdateCase_v1)
   - [Create/Update Key-Value Data (Ops/Billing/Demographic data)](CreateKeyValueData_v1)
+  - [Get Case Remediation Items](GetCaseRemediationItems_v1)
+  - [Get Encounter Remediation Items](GetEncounterRemediationItems_v1)
   - [Billing Imports (Deprecated)](BillingImports_v1)
 - Utility Endpoints
 	- [Pulse API Wrapper Easement Endpoint](PAPI)
