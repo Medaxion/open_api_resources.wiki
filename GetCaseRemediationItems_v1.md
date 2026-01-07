@@ -314,7 +314,7 @@ Each remediation item contains either a `case-remediation-assignment` or a stand
 | `amended-note-required` | Whether an amended note is required |
 | `remediation-note-reasons` | Array of reason codes (sysid/syslabel) |
 | `body` | The note text content |
-| `billing_queue` | Billing queue identifier (e.g., for coder notes) |
+| `billing_queue` | Billing queue sysid string (e.g., "coder_note", "return_to_provider") |
 | `created-by` | Name of user who created the note |
 | `created-at` | Timestamp when note was created |
 
