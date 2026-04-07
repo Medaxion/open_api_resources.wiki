@@ -5,6 +5,7 @@
   - [Find Cases](FindCases_v1)
   - [Get Case](GetCase_v1)
   - [Get Encounter](GetEncounter_v1)
+  - [Get Case Documents](GetCaseDocuments_v1)
   - [Create Case](CreateCase_v1)
   - [Update Case](UpdateCase_v1)
   - [Create/Update Key-Value Data (Ops/Billing/Demographic data)](CreateKeyValueData_v1)
