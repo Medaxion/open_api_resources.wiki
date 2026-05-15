@@ -43,7 +43,7 @@ POST => {api_host}/v1/
 ### **Headers**
 ```http
 Content-Type: application/json
-Authorization: Bearer {api_token}
+Authorization: Basic {base64({username}:{password})}
 ```
 
 ### **Request Body**
